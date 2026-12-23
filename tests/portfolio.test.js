@@ -100,7 +100,9 @@ test('the reference-inspired page retains the full section sequence', () => {
 test('testimonials are attributed and unprovided awards are labeled', () => {
   const page = fs.readFileSync('index.html', 'utf8');
   assert.match(page, /Konrad Ess/);
-  assert.match(page, /Nohaata Seven/);
+  assert.match(page, /Rebekka Zirnbauer/);
+  assert.match(page, /RZkonzept/);
+  assert.doesNotMatch(page, /Nohaata Seven/);
   assert.match(page, /Award image needed/i);
   assert.doesNotMatch(page, /id="pricing"/);
   assert.match(page, /<details[^>]*class="faq-item"/);
