@@ -16,9 +16,11 @@ Open http://localhost:8000. The page includes a full-screen menu, scroll reveals
 
 - `index.html` contains the content and metadata.
 - `blog.html` links to the Korvexa blog.
-- `style.css`, `sections.css`, `training.css` and `capabilities.css` contain the layout and styles.
-- `script.js` handles scrolling, training navigation and the gallery. `motion.js` handles the menu, service previews and animations.
-- `capabilities.js` displays the skills sequence from the footer orb.
+- `styles/` contains the stylesheets. `base.css` holds shared tokens and defaults, `navigation.css` and `hero.css` cover the header and hero, and `layout.css` covers the main page layout.
+- `styles/training.css`, `styles/sections.css` and `styles/capabilities.css` cover specific sections. The three refinement stylesheets load after the section styles in the order listed in `index.html` to preserve the current cascade.
+- `scripts/page-scroll.js` handles scroll controls and training navigation. `scripts/menu.js` and `scripts/services.js` handle navigation and service previews.
+- `scripts/motion.js` handles reveals and counts. `scripts/gallery.js` and `scripts/books.js` handle photo viewing and book previews.
+- `scripts/capabilities.js` reveals one skill per footer button click.
 - `assets/` contains local images, fonts and logos.
 
 The WhatsApp links use Malawi’s country code, +265, and the supplied number 0881402533. They open a prefilled message. Update the links when the calendar is ready.
@@ -39,7 +41,7 @@ Book covers are from [Open Library](https://openlibrary.org/) and represent avai
 
 Bricolage Grotesque and DM Sans are included with their font licenses in `assets/`. Skill brand marks come from [Simple Icons](https://simpleicons.org/) and are colored for the dark background. The icon license is in `assets/skills/LICENSE.md`.
 
-The Korvexa, Pashello Trust and Mitengo icons come from their existing project assets. PayChangu and DMI icons come from [PayChangu](https://paychangu.com/) and [DMI](https://www.dmisjbu.edu.mw/). Training photographs and district geometry come from the Korvexa website source.
+The Korvexa, Pashello Trust and Mitengo icons come from their existing project assets. PayChangu and DMI icons come from [PayChangu](https://paychangu.com/) and [DMI](https://www.dmisjbu.edu.mw/). Training photographs and district geometry come from the Korvexa website source. Drone photographs were supplied by Ernest and resized for web delivery.
 
 The Akumudzi photograph and brand mark come from the Akumudzi Group website source.
 
@@ -49,8 +51,7 @@ The Sygen entry uses the [SyGenius app icon](https://play.google.com/store/apps/
 
 ```sh
 node --test tests/portfolio.test.js
-node --check script.js
-node --check motion.js
+for file in scripts/*.js; do node --check "$file"; done
 ```
 
 ## Google Search

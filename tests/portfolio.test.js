@@ -39,13 +39,13 @@ test('training records have navigation and local galleries', () => {
     assert.ok(page.includes(`href="#${id}"`));
     assert.ok(page.includes(`data-gallery="${id}"`));
   }
-  assert.ok(fs.existsSync('training.css'));
+  assert.ok(fs.existsSync('styles/training.css'));
   assert.ok(fs.existsSync('assets/anton-regular.ttf'));
 });
 
 test('navigation and scroll controls support the new page flow', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  const styles = fs.readFileSync('style.css', 'utf8');
+  const styles = fs.readFileSync('styles/navigation.css', 'utf8');
   assert.match(page, /class="scroll-slider"[^>]*type="range"/);
   assert.match(page, /class="back-to-top"[^>]*type="button"/);
   assert.match(styles, /\.site-header\s*{[^}]*position:\s*sticky/s);
@@ -169,7 +169,7 @@ test('company and certificate marks are present', () => {
 });
 
 test('count labels do not shrink animated numbers', () => {
-  const styles = fs.readFileSync('style.css', 'utf8');
+  const styles = fs.readFileSync('styles/layout.css', 'utf8');
   assert.match(styles, /\.counts > div > span\s*\{/);
   assert.doesNotMatch(styles, /\.counts span\s*\{/);
 });
@@ -196,14 +196,14 @@ test('podcast covers and requested tool logos are available locally', () => {
 });
 
 test('each skills click reveals one item without advancing automatically', () => {
-  const script = fs.readFileSync('capabilities.js', 'utf8');
+  const script = fs.readFileSync('scripts/capabilities.js', 'utf8');
   assert.match(script, /skillNames\[skillIndex\]/);
   assert.doesNotMatch(script, /setTimeout\(showSkills/);
 });
 
 test('drone photos share the fullscreen gallery viewer', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  const script = fs.readFileSync('script.js', 'utf8');
+  const script = fs.readFileSync('scripts/gallery.js', 'utf8');
   const gallery = page.match(/<div class="drone-gallery"[^>]*>([\s\S]*?)<\/div>/);
   assert.ok(gallery);
   const photos = [...gallery[1].matchAll(/href="(assets\/drone\/[^"]+)"/g)];
@@ -217,4 +217,19 @@ test('drone photos share the fullscreen gallery viewer', () => {
 test('What I do names digital skills trainings', () => {
   const page = fs.readFileSync('index.html', 'utf8');
   assert.match(page, /data-service="3"><strong>Digital Skills Trainings<\/strong>/);
+});
+
+test('page styles and scripts live in their own directories', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const styles = [...page.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)];
+  const scripts = [...page.matchAll(/<script src="([^"]+)"/g)];
+  assert.ok(styles.length > 0 && scripts.length > 0);
+  for (const [, path] of styles) {
+    assert.ok(path.startsWith('styles/'), path);
+    assert.ok(fs.existsSync(path), path);
+  }
+  for (const [, path] of scripts) {
+    assert.ok(path.startsWith('scripts/'), path);
+    assert.ok(fs.existsSync(path), path);
+  }
 });

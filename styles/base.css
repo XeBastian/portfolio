@@ -1,0 +1,91 @@
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../assets/bricolage-grotesque-800.ttf") format("truetype");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("../assets/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --paper: #111110;
+  --hero: #151514;
+  --soft: #1a1918;
+  --ink: #f6f5f2;
+  --muted: #aaa7a2;
+  --line: #343230;
+  --accent: #f17842;
+  --accent-dark: #ff9869;
+  --page-width: 1320px;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.55 "DM Sans", Arial, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: .025;
+  background-image: linear-gradient(#555 1px, transparent 1px), linear-gradient(90deg, #555 1px, transparent 1px);
+  background-size: 5px 5px;
+}
+
+body:has(dialog[open]) { overflow: hidden; }
+
+h1, h2, h3, p, figure { margin: 0; }
+
+h1, h2, h3, .menu-links {
+  font-family: "Bricolage Grotesque", "DM Sans", Arial, sans-serif;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+a { color: inherit; text-underline-offset: 4px; }
+
+button { font: inherit; }
+
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent-dark);
+  outline-offset: 4px;
+}
+
+img { display: block; max-width: 100%; }
+
+.shell {
+  width: min(var(--page-width), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 30;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus { transform: translateY(0); }
+
