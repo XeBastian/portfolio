@@ -213,3 +213,8 @@ test('drone photos share the fullscreen gallery viewer', () => {
   assert.match(script, /galleryImage\.src = link\.href/);
   assert.match(script, /closest\('\.training-gallery, \.drone-gallery'\)/);
 });
+
+test('What I do names digital skills trainings', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /data-service="3"><strong>Digital Skills Trainings<\/strong>/);
+});
