@@ -17,8 +17,8 @@ Open http://localhost:8000. The page includes a full-screen menu, scroll reveals
 - `index.html` contains the content and metadata.
 - `blog.html` links to the Korvexa blog.
 - `style.css`, `sections.css`, `training.css` and `capabilities.css` contain the layout and styles.
-- `script.js` handles scrolling and the gallery. `motion.js` handles the menu, service previews, pricing switch and animations.
-- `capabilities.js` opens and closes the skills panel from the footer orb.
+- `script.js` handles scrolling, training navigation and the gallery. `motion.js` handles the menu, service previews and animations.
+- `capabilities.js` displays the skills sequence from the footer orb.
 - `assets/` contains local images, fonts and logos.
 
 The WhatsApp links use Malawi’s country code, +265, and the supplied number 0881402533. They open a prefilled message. Update the links when the calendar is ready.
@@ -29,12 +29,13 @@ The local preview deliberately shows placeholders for content that has not been 
 
 - Testimonials — approved quotes, names, roles and permission to publish.
 - Award bands — images for the listed DMI recognitions and any additional verified awards.
-- Pricing — confirm whether monthly and yearly packages apply, then supply rates, currency and inclusions.
 - Experience — dates and any additional roles, if a dated timeline is wanted.
 
 The animated numbers count featured projects, training records and skills currently listed on this page. They do not represent lifetime totals.
 
 ## Asset credits
+
+Book covers are from [Open Library](https://openlibrary.org/) and represent available editions of the listed books.
 
 Bricolage Grotesque and DM Sans are included with their font licenses in `assets/`. Skill brand marks come from [Simple Icons](https://simpleicons.org/) and are colored for the dark background. The icon license is in `assets/skills/LICENSE.md`.
 

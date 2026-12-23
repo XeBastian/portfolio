@@ -211,31 +211,106 @@
 
 .book-list {
   display: grid;
-  gap: 0 36px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
   margin: 24px 0 0;
   padding: 0;
   list-style: none;
-  counter-reset: book;
 }
 
 .book-list li {
-  counter-increment: book;
-  display: flex;
-  align-items: baseline;
-  gap: 16px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  font: 800 clamp(19px, 2vw, 30px)/1.15 "Bricolage Grotesque", sans-serif;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  font: 800 clamp(17px, 1.8vw, 25px)/1.15 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.04em;
 }
 
-.book-list li::before {
-  content: counter(book, decimal-leading-zero);
-  color: var(--accent-dark);
-  font: 700 13px "DM Sans", sans-serif;
-  letter-spacing: 0;
+.book-list img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  border-radius: 8px;
+  background: var(--soft);
 }
 
 @media (min-width: 700px) {
-  .book-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .book-list { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
+}
+
+.goal-cards a { flex: 0 1 240px; width: auto; min-width: 0; }
+.goal-cards img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; border-radius: 0; }
+
+.skill-logos li { transition: transform 220ms var(--ease); }
+.skill-logos li:hover, .skill-logos li:focus-visible { z-index: 4; transform: scale(1.3); }
+.skill-logos img { transition: transform 220ms var(--ease); }
+.skill-logos li:hover img, .skill-logos li:focus-visible img { transform: scale(1.12); }
+
+.training-layout.is-horizontal {
+  --training-top: 90px;
+  height: calc(100svh - var(--training-top) + var(--training-travel));
+  grid-template-rows: minmax(0, 1fr);
+  align-items: start;
+}
+
+.is-horizontal .training-sidebar { position: sticky; top: var(--training-top); }
+
+.is-horizontal .training-records {
+  position: sticky;
+  top: var(--training-top);
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  height: calc(100svh - var(--training-top) - 20px);
+  overflow: hidden;
+  scroll-behavior: auto;
+}
+
+.is-horizontal .training-record {
+  flex: 0 0 100%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 12px clamp(8px, 2vw, 28px);
+  overflow: auto;
+  border-top: 0;
+}
+
+.is-horizontal .training-gallery {
+  flex: 0 0 auto;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr;
+  height: min(40svh, 380px);
+}
+
+.is-horizontal .training-gallery a,
+.is-horizontal .training-gallery a:first-child {
+  grid-column: auto;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: auto;
+}
+
+.is-horizontal .training-records > a { display: none; }
+
+@media (max-width: 849px) {
+  .training-layout.is-horizontal {
+    --training-top: 68px;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .is-horizontal .training-sidebar { z-index: 3; width: 100%; }
+  .is-horizontal .training-records { top: 180px; height: calc(100svh - 192px); }
+  .is-horizontal .training-record { padding-inline: 0; }
+  .is-horizontal .training-gallery { height: min(30svh, 280px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-logos li, .skill-logos img { transition: none; }
+  .skill-logos li:hover, .skill-logos li:focus-visible,
+  .skill-logos li:hover img, .skill-logos li:focus-visible img { transform: none; }
 }

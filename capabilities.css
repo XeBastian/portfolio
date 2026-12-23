@@ -24,71 +24,47 @@
   transform: translateX(-50%);
 }
 
-.capabilities-dialog {
-  width: min(850px, calc(100% - 32px));
-  max-height: 85dvh;
-  padding: clamp(20px, 4vw, 48px);
-  border: 1px solid #70432c;
-  border-radius: 22px;
-  background: radial-gradient(ellipse at 50% 110%, #522511, var(--hero) 48%);
-  color: var(--ink);
-  box-shadow: 0 0 80px #f1784240;
-}
-
-.capabilities-dialog::backdrop { background: #080706b8; }
-
-.capabilities-heading {
+.skills-display {
+  position: fixed;
+  z-index: 30;
+  top: 30%;
+  left: 50%;
   display: flex;
-  align-items: start;
-  justify-content: space-between;
-  gap: 16px;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 48px);
+  width: min(900px, calc(100% - 32px));
+  transform: translateX(-50%);
+  pointer-events: none;
 }
 
-.capabilities-heading h2 {
-  font-size: clamp(30px, 5vw, 64px);
-  letter-spacing: -.06em;
-}
+.skills-display[hidden] { display: none; }
 
-.capabilities-close {
-  padding: 8px 16px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--soft);
+.skill-burst-item {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  flex: 1 1 0;
+  min-width: 0;
+  padding: clamp(14px, 3vw, 32px);
+  border: 1px solid #f1784266;
+  border-radius: 20px;
+  background: #151514f2;
   color: var(--ink);
-  cursor: pointer;
+  text-align: center;
+  font: 800 clamp(22px, 3.5vw, 48px)/1.08 "Bricolage Grotesque", sans-serif;
+  letter-spacing: -.05em;
+  box-shadow: 0 8px 48px #0008;
 }
 
-.capabilities-groups {
-  display: grid;
-  gap: 24px;
-  margin-top: 28px;
-}
-
-.capabilities-groups h3 {
-  margin-bottom: 10px;
-  color: var(--accent-dark);
-  font-size: 19px;
-  letter-spacing: -.03em;
-}
-
-.capabilities-groups ul {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.capabilities-groups li { color: var(--ink); }
-
-@media (min-width: 650px) {
-  .capabilities-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.skill-burst-item img {
+  width: clamp(38px, 6vw, 80px);
+  height: clamp(38px, 6vw, 80px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-orb { animation: orb-glow 3s ease-in-out infinite alternate; }
-  .capabilities-dialog[open] { animation: genie-open 480ms var(--ease) both; }
-  .capabilities-dialog.is-closing { animation-direction: reverse; }
+  .skill-burst-item { animation: skill-appear 1500ms ease both; }
 }
 
 @keyframes orb-glow {
@@ -96,8 +72,8 @@
   to { box-shadow: 0 0 70px #ef683780, 0 0 150px #ef68374d; }
 }
 
-@keyframes genie-open {
-  0% { opacity: 0; transform: translate(var(--orb-x, 0px), var(--orb-y, 0px)) scale(.04, .08); }
-  75% { opacity: 1; transform: scale(1.025, 1.04); }
-  100% { opacity: 1; transform: scale(1); }
+@keyframes skill-appear {
+  0% { opacity: 0; transform: translateY(32px) scale(.75); }
+  18%, 72% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-18px) scale(1.04); }
 }

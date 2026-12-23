@@ -1,74 +1,71 @@
 const skillsOrb = document.querySelector('.footer-orb');
-const skillsDialog = document.querySelector('.capabilities-dialog');
-const skillsClose = document.querySelector('.capabilities-close');
-const skillsReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let skillsClosing = false;
-let skillsOpening = false;
+const skillsDisplay = document.querySelector('.skills-display');
+const skillsList = document.querySelector('#skills-list');
+const skillsReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const skillImages = new Map(
+  [...document.querySelectorAll('.skill-logos li')].map((item) => [
+    item.querySelector('span').textContent.trim().toLowerCase(),
+    item.querySelector('img').src
+  ])
+);
+const skillNames = [...skillsList.content.querySelectorAll('li')].map((item) => item.textContent.trim());
+document.querySelectorAll('.skill-logos li span').forEach((item) => {
+  const name = item.textContent.trim();
+  if (!skillNames.some((skill) => skill.toLowerCase() === name.toLowerCase())) skillNames.push(name);
+});
+let skillTimer;
+let skillIndex = 0;
 
-async function fireSkills(orb) {
-  if (skillsReducedMotion || !Element.prototype.animate) return;
-  const icons = [...document.querySelectorAll('.skill-logos img')];
-  const particles = icons.map((icon, index) => {
-    const particle = document.createElement('img');
-    particle.src = icon.src;
-    particle.alt = '';
-    particle.className = 'skill-particle';
-    particle.style.left = orb.left + orb.width / 2 + 'px';
-    particle.style.top = orb.top + orb.height / 2 + 'px';
-    document.body.append(particle);
-    const angle = Math.PI * (1.1 + (index % 8) / 8 * .8);
-    const distance = 130 + (index % 4) * 48;
-    const x = Math.max(24, Math.min(innerWidth - 24, orb.left + orb.width / 2 + Math.cos(angle) * distance)) - orb.left - orb.width / 2;
-    const y = Math.max(24, orb.top + orb.height / 2 + Math.sin(angle) * distance) - orb.top - orb.height / 2;
-    const animation = particle.animate([
-      { transform: 'translate(-50%, -50%) scale(.1)', opacity: 0 },
-      { transform: 'translate(-50%, -50%) scale(1)', opacity: 1, offset: .2 },
-      { transform: 'translate(calc(-50% + ' + x + 'px), calc(-50% + ' + y + 'px)) rotate(' + (index % 2 ? 22 : -22) + 'deg) scale(.65)', opacity: 0 }
-    ], { duration: 430, delay: index * 9, easing: 'cubic-bezier(.15,.65,.3,1)' });
-    return animation.finished.catch(() => {}).finally(() => particle.remove());
-  });
-  await Promise.all(particles);
+function stopSkills() {
+  window.clearTimeout(skillTimer);
+  skillsDisplay.hidden = true;
+  skillsDisplay.replaceChildren();
+  skillsOrb.setAttribute('aria-expanded', 'false');
+  skillIndex = 0;
 }
 
-if (skillsOrb && skillsDialog && typeof skillsDialog.showModal === 'function') {
-  skillsOrb.addEventListener('click', async () => {
-    if (skillsOpening || skillsDialog.open) return;
-    skillsOpening = true;
-    const orb = skillsOrb.getBoundingClientRect();
-    await fireSkills(orb);
-    skillsDialog.style.setProperty('--orb-x', orb.left + orb.width / 2 - window.innerWidth / 2 + 'px');
-    skillsDialog.style.setProperty('--orb-y', orb.top + orb.height / 2 - window.innerHeight / 2 + 'px');
-    skillsDialog.showModal();
-    skillsOpening = false;
-    skillsOrb.setAttribute('aria-expanded', 'true');
-  });
-
-  function closeSkills() {
-    if (skillsClosing) return;
-    skillsClosing = true;
-    const finish = () => {
-      skillsDialog.close();
-      skillsDialog.classList.remove('is-closing');
-      skillsOrb.setAttribute('aria-expanded', 'false');
-      skillsClosing = false;
-      skillsOrb.focus({ preventScroll: true });
-    };
-    if (skillsReducedMotion) finish();
-    else {
-      skillsDialog.classList.add('is-closing');
-      window.setTimeout(finish, 480);
-    }
+function showSkills() {
+  const names = skillNames.slice(skillIndex, skillIndex + 2);
+  if (!names.length) {
+    stopSkills();
+    return;
   }
 
-  skillsClose.addEventListener('click', closeSkills);
-  skillsDialog.addEventListener('cancel', (event) => {
-    event.preventDefault();
-    closeSkills();
+  const cards = names.map((name) => {
+    const card = document.createElement('div');
+    card.className = 'skill-burst-item';
+    const source = skillImages.get(name.toLowerCase());
+    if (source) {
+      const icon = document.createElement('img');
+      icon.src = source;
+      icon.alt = '';
+      card.append(icon);
+    }
+    const label = document.createElement('span');
+    label.textContent = name;
+    card.append(label);
+    return card;
   });
-  skillsDialog.addEventListener('click', (event) => {
-    if (event.target !== skillsDialog) return;
-    const bounds = skillsDialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right ||
-        event.clientY < bounds.top || event.clientY > bounds.bottom) closeSkills();
+
+  skillsDisplay.replaceChildren(...cards);
+  skillsDisplay.hidden = false;
+  skillsOrb.setAttribute('aria-expanded', 'true');
+  skillIndex += 2;
+  skillTimer = window.setTimeout(showSkills, skillsReducedMotion.matches ? 1600 : 1500);
+}
+
+skillsOrb.addEventListener('click', () => {
+  if (skillsOrb.getAttribute('aria-expanded') === 'true') stopSkills();
+  else showSkills();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && skillsOrb.getAttribute('aria-expanded') === 'true') stopSkills();
+});
+
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries[0].isIntersecting) stopSkills();
   });
+  observer.observe(skillsOrb);
 }

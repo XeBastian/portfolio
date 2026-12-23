@@ -7,7 +7,65 @@ const navigation = [...document.querySelectorAll('.menu-links a')];
 const collage = document.querySelector('.hero-collage');
 const records = [...document.querySelectorAll('.training-record')];
 const recordLinks = [...document.querySelectorAll('.training-nav a')];
+const trainingLayout = document.querySelector('.training-layout');
+const trainingTrack = document.querySelector('.training-records');
 let scrollFrame = 0;
+let trainingTravel = 0;
+
+function configureTraining() {
+  const horizontal = !reducedMotion.matches && records.length > 1;
+  trainingLayout.classList.toggle('is-horizontal', horizontal);
+  trainingTravel = horizontal ? (records.length - 1) * Math.max(320, window.innerHeight * .7) : 0;
+  trainingLayout.style.setProperty('--training-travel', trainingTravel + 'px');
+  if (!horizontal) {
+    trainingTrack.scrollLeft = 0;
+    records.forEach((record) => { record.inert = false; });
+  }
+}
+
+function trainingPosition(index) {
+  const top = trainingLayout.getBoundingClientRect().top + window.scrollY;
+  const stickyTop = parseFloat(getComputedStyle(trainingLayout).getPropertyValue('--training-top')) || 90;
+  return top - stickyTop + trainingTravel * index / (records.length - 1);
+}
+
+function goToTraining(index) {
+  window.scrollTo({ top: trainingPosition(index), behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+}
+
+configureTraining();
+window.addEventListener('resize', configureTraining);
+reducedMotion.addEventListener('change', configureTraining);
+recordLinks.forEach((link, index) => {
+  link.addEventListener('click', (event) => {
+    if (!trainingTravel) return;
+    event.preventDefault();
+    history.pushState(null, '', link.hash);
+    goToTraining(index);
+  });
+});
+window.addEventListener('popstate', () => {
+  const index = recordLinks.findIndex((link) => link.hash === location.hash);
+  if (trainingTravel && index >= 0) goToTraining(index);
+});
+window.addEventListener('load', () => {
+  const index = recordLinks.findIndex((link) => link.hash === location.hash);
+  if (trainingTravel && index >= 0) window.scrollTo({ top: trainingPosition(index), behavior: 'instant' });
+});
+let trainingTouchX = 0;
+let trainingTouchY = 0;
+trainingTrack.addEventListener('touchstart', (event) => {
+  trainingTouchX = event.changedTouches[0].screenX;
+  trainingTouchY = event.changedTouches[0].screenY;
+}, { passive: true });
+trainingTrack.addEventListener('touchend', (event) => {
+  if (!trainingTravel) return;
+  const dx = trainingTouchX - event.changedTouches[0].screenX;
+  const dy = trainingTouchY - event.changedTouches[0].screenY;
+  if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+  const current = records.findIndex((record) => !record.inert);
+  goToTraining(Math.max(0, Math.min(records.length - 1, current + (dx > 0 ? 1 : -1))));
+}, { passive: true });
 
 function updateScroll() {
   const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -36,9 +94,18 @@ function updateScroll() {
   });
 
   let active = records[0];
-  records.forEach((record) => {
-    if (record.getBoundingClientRect().top < window.innerHeight * 0.35) active = record;
-  });
+  if (trainingTravel) {
+    const stickyTop = parseFloat(getComputedStyle(trainingLayout).getPropertyValue('--training-top')) || 90;
+    const progress = Math.max(0, Math.min(1, (stickyTop - trainingLayout.getBoundingClientRect().top) / trainingTravel));
+    trainingTrack.scrollLeft = progress * (trainingTrack.scrollWidth - trainingTrack.clientWidth);
+    const index = Math.round(progress * (records.length - 1));
+    active = records[index];
+    records.forEach((record, position) => { record.inert = position !== index; });
+  } else {
+    records.forEach((record) => {
+      if (record.getBoundingClientRect().top < window.innerHeight * 0.35) active = record;
+    });
+  }
   recordLinks.forEach((link) => {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');

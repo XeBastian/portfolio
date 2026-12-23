@@ -147,10 +147,11 @@ test('service previews name actual work and the blog and Akumudzi are linked', (
   assert.match(blog, /href="https:\/\/blog\.korvexa\.dev\/"/);
 });
 
-test('the glowing footer opens an accessible list of capabilities', () => {
+test('the glowing footer reveals skills without opening a dialog', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  assert.match(page, /<button[^>]*class="footer-orb"[^>]*aria-controls="capabilities-dialog"/);
-  assert.match(page, /<dialog[^>]*id="capabilities-dialog"/);
+  assert.match(page, /<button[^>]*class="footer-orb"[^>]*aria-controls="skills-display"/);
+  assert.match(page, /<div[^>]*id="skills-display"[^>]*aria-live="polite"/);
+  assert.doesNotMatch(page, /<dialog[^>]*id="capabilities-dialog"/);
   for (const skill of ['Infrastructure management', 'Docker', 'NestJS', 'API security', 'Idempotency', 'Reconciliation', 'Flutter', 'Go', 'Mobile apps']) {
     assert.ok(page.includes(`<li>${skill}</li>`), skill);
   }
