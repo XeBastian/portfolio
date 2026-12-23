@@ -217,3 +217,20 @@ if (typeof dialog.showModal === 'function') {
     if (opener) opener.focus();
   });
 }
+const bookCovers = [...document.querySelectorAll('.book-cover')];
+
+function closeBookTitles() {
+  bookCovers.forEach((cover) => cover.setAttribute('aria-pressed', 'false'));
+}
+
+bookCovers.forEach((cover) => {
+  cover.addEventListener('click', () => {
+    const wasOpen = cover.getAttribute('aria-pressed') === 'true';
+    closeBookTitles();
+    cover.setAttribute('aria-pressed', String(!wasOpen));
+  });
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') closeBookTitles();
+});
