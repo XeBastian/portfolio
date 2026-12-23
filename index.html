@@ -16,6 +16,7 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="training.css">
     <script src="script.js" defer></script>
     <script type="application/ld+json">
       {
@@ -45,6 +46,7 @@
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#about">About</a>
+          <a href="#training">Training</a>
           <a href="#experience">Experience</a>
           <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
@@ -141,10 +143,93 @@
         </div>
       </section>
 
+      <section class="section training-section" id="training" aria-labelledby="training-title">
+        <div class="shell">
+          <header class="training-heading">
+            <div>
+              <p class="eyebrow">02 / Fieldwork</p>
+              <h2 id="training-title">Technical training</h2>
+            </div>
+            <p>Computer literacy, teacher preparation and offline learning in communities across Malawi.</p>
+          </header>
+
+          <div class="training-layout">
+            <aside class="training-sidebar">
+              <img class="training-map" src="assets/malawi-training.svg" alt="Map of Malawi highlighting Blantyre, Nkhotakota and Mzimba" width="300" height="760" loading="lazy">
+              <p class="eyebrow">Training locations</p>
+              <nav class="training-nav" aria-label="Training records">
+                <a href="#ngala" aria-current="location">Ngala <span>2021</span></a>
+                <a href="#cfms">Blantyre <span>2021</span></a>
+                <a href="#tvr">Theodora Van Rossum <span>2022</span></a>
+                <a href="#thunduwike">Thunduwike <span>2026</span></a>
+                <a href="#kazuni">Kazuni <span>2026</span></a>
+              </nav>
+            </aside>
+
+            <div class="training-records">
+              <article class="training-record" id="ngala">
+                <p class="eyebrow">01 / Ngala, Nkhotakota · Jan 2021</p>
+                <h3>Computer literacy at Ngala</h3>
+                <p>Participants learned computer basics and practised typing together using a shared laptop.</p>
+                <div class="training-gallery" data-gallery="ngala">
+                  <a href="assets/ngala-training.jpg"><img src="assets/ngala-training.jpg" alt="Ngala participants learning around a laptop" loading="lazy"></a>
+                  <a href="assets/training/ngala-practice.jpg"><img src="assets/training/ngala-practice.jpg" alt="Participants practising typing" loading="lazy"></a>
+                  <a href="assets/training/ngala-classroom.jpg"><img src="assets/training/ngala-classroom.jpg" alt="The Ngala computer literacy classroom" loading="lazy"></a>
+                </div>
+              </article>
+
+              <article class="training-record" id="cfms">
+                <p class="eyebrow">02 / Blantyre · Oct 2021</p>
+                <h3>RACHEL and Kolibri preparation</h3>
+                <p>At Computers for Malawian Schools, trainer preparation covered the use of RACHEL and Kolibri for offline learning.</p>
+                <div class="training-gallery" data-gallery="cfms">
+                  <a href="assets/training/cfms-space.jpg"><img src="assets/training/cfms-space.jpg" alt="Computers and RACHEL equipment in the training room" loading="lazy"></a>
+                  <a href="assets/training/cfms-training.jpg"><img src="assets/training/cfms-training.jpg" alt="A trainer explaining RACHEL and Kolibri" loading="lazy"></a>
+                  <a href="assets/training/cfms-building.jpg"><img src="assets/training/cfms-building.jpg" alt="Computers for Malawian Schools training centre" loading="lazy"></a>
+                </div>
+              </article>
+
+              <article class="training-record" id="tvr">
+                <p class="eyebrow">03 / Mzimba · Feb 2022</p>
+                <h3>Teacher computer literacy</h3>
+                <p>Teachers at Theodora Van Rossum TTC took part in computer literacy sessions alongside the installation of an offline digital library.</p>
+                <div class="training-gallery" data-gallery="tvr">
+                  <a href="assets/training/tvr-training.jpg"><img src="assets/training/tvr-training.jpg" alt="Teachers working at desktop computers" loading="lazy"></a>
+                  <a href="assets/training/tvr-installation.jpg"><img src="assets/training/tvr-installation.jpg" alt="Equipment prepared for the digital library" loading="lazy"></a>
+                  <a href="assets/training/tvr-certificates.jpg"><img src="assets/training/tvr-certificates.jpg" alt="Teachers receiving certificates after training" loading="lazy"></a>
+                </div>
+              </article>
+
+              <article class="training-record" id="thunduwike">
+                <p class="eyebrow">04 / Thunduwike, Mzimba · Aug 2026</p>
+                <h3>Ulalo RACHEL training</h3>
+                <p>Guided sessions helped participants find and use offline learning materials in a remote community setting.</p>
+                <div class="training-gallery" data-gallery="thunduwike">
+                  <a href="assets/training/thunduwike-class.jpg"><img src="assets/training/thunduwike-class.jpg" alt="Thunduwike participants following a RACHEL session" loading="lazy"></a>
+                  <a href="assets/training/thunduwike-guide.jpg"><img src="assets/training/thunduwike-guide.jpg" alt="RACHEL quick start guide and offline device" loading="lazy"></a>
+                </div>
+              </article>
+
+              <article class="training-record" id="kazuni">
+                <p class="eyebrow">05 / Kazuni, Mzimba · Aug 2026</p>
+                <h3>Computer literacy at Kazuni</h3>
+                <p>Participants practised computer literacy with a laptop and the RACHEL offline learning library.</p>
+                <div class="training-gallery" data-gallery="kazuni">
+                  <a href="assets/training/kazuni-session.jpg"><img src="assets/training/kazuni-session.jpg" alt="Kazuni participants gathered for computer literacy training" loading="lazy"></a>
+                  <a href="assets/training/kazuni-training.jpg"><img src="assets/training/kazuni-training.jpg" alt="Computer instruction around a laptop in Kazuni" loading="lazy"></a>
+                  <a href="assets/training/kazuni-device.jpg"><img src="assets/training/kazuni-device.jpg" alt="RACHEL offline learning device used in Kazuni" loading="lazy"></a>
+                </div>
+              </article>
+              <a class="archive-link" href="https://korvexa.dev/work/technical-training">View the Korvexa training archive <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section class="section shell" id="about" aria-labelledby="about-title">
         <div class="about-grid">
           <div>
-            <p class="eyebrow">02 / About</p>
+            <p class="eyebrow">03 / About</p>
             <h2 id="about-title">About me</h2>
             <figure class="field-photo">
               <img src="assets/ngala-training.jpg" alt="Participants learning computer skills in Ngala, Malawi" width="1600" height="720" loading="lazy">
@@ -168,7 +253,7 @@
 
       <section class="section experience-section" id="experience" aria-labelledby="experience-title">
         <div class="shell">
-          <p class="eyebrow">03 / Background</p>
+          <p class="eyebrow">04 / Background</p>
           <h2 id="experience-title">Experience &amp; education</h2>
           <div class="background-grid">
             <div>
@@ -196,7 +281,7 @@
       <section class="section shell" id="contact" aria-labelledby="contact-title">
         <div class="contact-grid">
           <div>
-            <p class="eyebrow">04 / Contact</p>
+            <p class="eyebrow">05 / Contact</p>
             <h2 id="contact-title">Get in touch</h2>
             <p>For projects and collaborations, reach me through Korvexa or my profiles.</p>
           </div>
@@ -216,5 +301,18 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <dialog class="gallery-dialog" aria-label="Training photograph viewer">
+      <button class="gallery-close" type="button" aria-label="Close photograph viewer">×</button>
+      <figure>
+        <img class="gallery-image" src="assets/ngala-training.jpg" alt="">
+        <figcaption class="gallery-caption"></figcaption>
+      </figure>
+      <div class="gallery-controls">
+        <button class="gallery-prev" type="button">← Previous</button>
+        <span class="gallery-count" aria-live="polite"></span>
+        <button class="gallery-next" type="button">Next →</button>
+      </div>
+    </dialog>
   </body>
 </html>

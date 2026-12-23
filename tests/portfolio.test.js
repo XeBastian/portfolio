@@ -31,3 +31,14 @@ test('search metadata points to the portfolio domain', () => {
   assert.ok(fs.readFileSync('sitemap.xml', 'utf8').includes(`<loc>${domain}</loc>`));
   assert.ok(fs.readFileSync('robots.txt', 'utf8').includes(`${domain}sitemap.xml`));
 });
+
+test('training records have navigation and local galleries', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  for (const id of ['ngala', 'cfms', 'tvr', 'thunduwike', 'kazuni']) {
+    assert.ok(page.includes(`id="${id}"`));
+    assert.ok(page.includes(`href="#${id}"`));
+    assert.ok(page.includes(`data-gallery="${id}"`));
+  }
+  assert.ok(fs.existsSync('training.css'));
+  assert.ok(fs.existsSync('assets/anton-regular.ttf'));
+});

@@ -2,6 +2,8 @@
 
 A responsive portfolio built with HTML, CSS and JavaScript. The page works without JavaScript. Scene entrances respect the visitor’s reduced motion preference.
 
+The training section includes a Malawi map, a location index and photo galleries. With JavaScript enabled, the index follows the current record and the galleries support arrow keys and touch swipes.
+
 ## Preview
 
 Open `index.html` directly or run
@@ -12,7 +14,11 @@ python3 -m http.server 8000
 
 Visit http://localhost:8000.
 
-Edit content in `index.html`, styles in `style.css` and scene entrances in `script.js`. Images and the font are in `assets/`.
+Edit content in `index.html`, general styles in `style.css`, training styles in `training.css` and interactions in `script.js`. Images and fonts are in `assets/`.
+
+## Asset credits
+
+The display font is [Anton](https://github.com/google/fonts/tree/main/ofl/anton). Its license is in `assets/anton-OFL.txt`. The body font is DM Sans. Training photographs and district geometry come from the Korvexa website source. The district geometry is based on Malawi REDD paper data.
 
 Run the checks with
 
