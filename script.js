@@ -1,33 +1,10 @@
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-if ('IntersectionObserver' in window && !reducedMotion.matches) {
-  const scenes = document.querySelectorAll(
-    '.section-heading, .project, .project-index, .training-heading, .training-record h3, .training-gallery, .about-grid, .background-tree, .contact-grid'
-  );
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove('is-waiting');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-
-  scenes.forEach((scene) => {
-    scene.classList.add('reveal', 'is-waiting');
-    observer.observe(scene);
-  });
-
-  document.querySelectorAll('.project').forEach((project, index) => {
-    project.style.setProperty('--delay', (index % 3) * 80 + 'ms');
-  });
-}
-
 const slider = document.querySelector('.scroll-slider');
 const backToTop = document.querySelector('.back-to-top');
-const portrait = document.querySelector('.portrait');
 const sections = [...document.querySelectorAll('main > section[id]')];
-const navigation = [...document.querySelectorAll('.header-inner nav a')];
+const navigation = [...document.querySelectorAll('.menu-links a')];
+const collage = document.querySelector('.hero-collage');
 const records = [...document.querySelectorAll('.training-record')];
 const recordLinks = [...document.querySelectorAll('.training-nav a')];
 let scrollFrame = 0;
@@ -40,7 +17,11 @@ function updateScroll() {
   backToTop.hidden = window.scrollY < 450;
 
   if (!reducedMotion.matches) {
-    portrait.style.setProperty('--portrait-shift', Math.min(window.scrollY * 0.12, 30) + 'px');
+    const bounds = collage.getBoundingClientRect();
+    if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
+      const shift = Math.max(0, Math.min(24, -bounds.top * 0.08));
+      collage.style.setProperty('--collage-shift', shift + 'px');
+    }
   }
 
   let currentSection = '';
@@ -78,21 +59,6 @@ backToTop.addEventListener('click', () => {
   document.querySelector('.wordmark').focus({ preventScroll: true });
 });
 requestScrollUpdate();
-
-const button = document.querySelector('.hero .button');
-if (window.matchMedia('(pointer: fine)').matches && !reducedMotion.matches) {
-  button.addEventListener('pointermove', (event) => {
-    const bounds = button.getBoundingClientRect();
-    const x = (event.clientX - bounds.left - bounds.width / 2) * 0.06;
-    const y = (event.clientY - bounds.top - bounds.height / 2) * 0.12;
-    button.style.setProperty('--move-x', x + 'px');
-    button.style.setProperty('--move-y', y + 'px');
-  });
-  button.addEventListener('pointerleave', () => {
-    button.style.removeProperty('--move-x');
-    button.style.removeProperty('--move-y');
-  });
-}
 
 const dialog = document.querySelector('.gallery-dialog');
 const image = dialog.querySelector('.gallery-image');

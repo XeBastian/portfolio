@@ -1,45 +1,51 @@
 # Ernest Sebastian’s portfolio
 
-A responsive portfolio built with HTML, CSS and JavaScript. The page works without JavaScript. Scene entrances respect the visitor’s reduced motion preference.
+A static portfolio built with HTML, CSS and JavaScript. No build step or dependencies are required.
 
-The training section includes a Malawi map, a location index and photo galleries. With JavaScript enabled, the index follows the current record and the galleries support arrow keys and touch swipes.
+## Local preview
 
-The navigation stays visible while scrolling. The page slider can be dragged or adjusted with the keyboard, and the floating button returns to the top. Skill names appear on hover or keyboard focus and remain visible on touch devices.
-
-## Preview
-
-Open `index.html` directly or run
+Run from this directory
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Visit http://localhost:8000.
+Open http://localhost:8000. The page includes a full-screen menu, scroll reveals, animated counts, project hover previews, a collaboration marquee, training galleries and accessible disclosure controls. Motion respects the system’s reduced-motion preference.
 
-Edit content in `index.html`, general styles in `style.css`, training styles in `training.css` and interactions in `script.js`. Images and fonts are in `assets/`.
+## Editing
+
+- `index.html` contains the content and metadata.
+- `style.css`, `sections.css` and `training.css` contain the layout and styles.
+- `script.js` handles scrolling and the gallery. `motion.js` handles the menu, service previews, pricing switch and animations.
+- `assets/` contains local images, fonts and logos.
+
+The WhatsApp links use Malawi’s country code, +265, and the supplied number 0881402533. They open a prefilled message. Update the links when the calendar is ready.
+
+## Content needed
+
+The local preview deliberately shows placeholders for content that has not been supplied.
+
+- Testimonials — approved quotes, names, roles and permission to publish.
+- Award bands — images for the listed DMI recognitions and any additional verified awards.
+- Pricing — confirm whether monthly and yearly packages apply, then supply rates, currency and inclusions.
+- Experience — dates and any additional roles, if a dated timeline is wanted.
+
+The animated numbers count featured projects, training records and skills currently listed on this page. They do not represent lifetime totals.
 
 ## Asset credits
 
-The display font is [Anton](https://github.com/google/fonts/tree/main/ofl/anton). Its license is in `assets/anton-OFL.txt`. The body font is DM Sans. Training photographs and district geometry come from the Korvexa website source. The district geometry is based on Malawi REDD paper data.
+Bricolage Grotesque and DM Sans are included with their font licenses in `assets/`. Skill brand marks come from [Simple Icons](https://simpleicons.org/) and are colored for the dark background. The icon license is in `assets/skills/LICENSE.md`.
 
-Brand marks in `assets/skills` come from [Simple Icons](https://simpleicons.org/). The license is included in that directory. The other skill illustrations are local SVGs.
+The Korvexa, Pashello Trust and Mitengo icons come from their existing project assets. PayChangu and DMI icons come from [PayChangu](https://paychangu.com/) and [DMI](https://www.dmisjbu.edu.mw/). Training photographs and district geometry come from the Korvexa website source.
 
-Run the checks with
+## Checks
 
 ```sh
 node --test tests/portfolio.test.js
+node --check script.js
+node --check motion.js
 ```
 
-## Hosting and Google Search
+## Google Search
 
-The intended address is https://portfolio.korvexa.dev/. Serve the project directory from a static host, configure the subdomain’s DNS using the host’s instructions and enable HTTPS. The homepage, `robots.txt` and `sitemap.xml` should all return HTTP 200.
-
-After publishing
-
-1. Add the domain to [Google Search Console](https://search.google.com/search-console/) and verify ownership using the provided DNS record.
-2. Submit `https://portfolio.korvexa.dev/sitemap.xml` under Sitemaps.
-3. Use URL Inspection on the homepage, run the live test and request indexing.
-4. Link to the portfolio from Korvexa, GitHub and LinkedIn.
-5. Monitor queries and clicks in the Search Console Performance report. Keep project descriptions and work history current.
-
-Google decides when to index and how to rank a page. No configuration can guarantee first place. See the [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).
+The canonical URL, sitemap, robots file and person structured data target https://portfolio.korvexa.dev/. After publishing, verify the domain in [Google Search Console](https://search.google.com/search-console/), submit the sitemap and request indexing for the homepage. Link to the portfolio from Korvexa, GitHub and LinkedIn. Rankings depend on Google and cannot be guaranteed. See the [Google SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide).

@@ -61,3 +61,73 @@ test('skills, project status and background have clear accessible structure', ()
   assert.ok(logos.length >= 8);
   for (const [, path] of logos) assert.ok(fs.existsSync(path), path);
 });
+
+test('contact opens WhatsApp with the supplied number and a message', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const links = [...page.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g)];
+  assert.ok(links.length >= 2);
+  for (const [, href] of links) {
+    const url = new URL(href.replaceAll('&amp;', '&'));
+    assert.equal(url.pathname, '/265881402533');
+    assert.ok(url.searchParams.get('text').includes('Ernest'));
+  }
+});
+
+test('portfolio reflects collaborations and programming teaching', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.doesNotMatch(page, /Nyumba265/);
+  assert.match(page, /https:\/\/icongen\.korvexa\.dev\//);
+  assert.match(page, /Sygenius[\s\S]*PayChangu|PayChangu[\s\S]*Sygenius/);
+  assert.match(page, /teach programming/i);
+  assert.match(page, /distributed systems/i);
+  assert.ok(fs.existsSync('assets/bricolage-grotesque-800.ttf'));
+});
+
+test('the reference-inspired page retains the full section sequence', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const sections = ['top', 'services', 'work', 'about', 'collaborations', 'training', 'awards', 'experience', 'testimonials', 'pricing', 'quote', 'faq', 'contact'];
+  let last = -1;
+  for (const id of sections) {
+    const position = page.indexOf(`id="${id}"`);
+    assert.ok(position > last, `${id} must follow the preceding section`);
+    last = position;
+  }
+  assert.match(page, /<dialog[^>]*class="site-menu"/);
+  assert.match(page, /class="hero-collage"/);
+  assert.match(page, /class="count-value"/);
+});
+
+test('unprovided content is labeled and pricing can be switched', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /Testimonial needed/i);
+  assert.match(page, /Award image needed/i);
+  assert.match(page, /Pricing needed/i);
+  assert.match(page, /data-period="monthly"/);
+  assert.match(page, /data-period="yearly"/);
+  assert.match(page, /<details[^>]*class="faq-item"/);
+});
+
+test('local assets and in-page links resolve', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  for (const [, path] of page.matchAll(/(?:src|href)="([^"]+)"/g)) {
+    if (path.startsWith('assets/') || /^(style|training|sections)\.css$|^(script|motion)\.js$/.test(path)) {
+      assert.ok(fs.existsSync(path), path);
+    }
+    if (path.startsWith('#')) {
+      assert.ok(page.includes(`id="${path.slice(1)}"`), path);
+    }
+  }
+});
+
+test('displayed counts describe the items in the page', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const count = (pattern) => [...page.matchAll(pattern)].length;
+  const expected = {
+    projects: count(/class="project"/g),
+    training: count(/class="training-record"/g),
+    skills: count(/<li tabindex="0"><img src="assets\/skills\//g)
+  };
+  for (const [name, total] of Object.entries(expected)) {
+    assert.ok(page.includes(`data-count="${name}">${total}</strong>`), name);
+  }
+});

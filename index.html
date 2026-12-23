@@ -12,12 +12,15 @@
     <meta property="og:url" content="https://portfolio.korvexa.dev/">
     <meta property="og:image" content="https://portfolio.korvexa.dev/assets/ernest-portrait.jpg">
     <meta name="twitter:card" content="summary">
-    <meta name="theme-color" content="#201d1c">
+    <meta name="theme-color" content="#111110">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/bricolage-grotesque-800.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="training.css">
+    <link rel="stylesheet" href="sections.css">
     <script src="script.js" defer></script>
+    <script src="motion.js" defer></script>
+    <noscript><style>.menu-toggle { display: none; }</style></noscript>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -34,7 +37,7 @@
           "https://www.linkedin.com/in/sebastianernest/",
           "https://dribbble.com/Xebar99"
         ],
-        "knowsAbout": ["Software engineering", "Payment APIs", "Backend development", "Flutter", "Web development", "Product design"]
+        "knowsAbout": ["Software engineering", "Distributed systems", "Payment APIs", "Backend development", "Flutter", "Web development", "Product design", "Programming education"]
       }
     </script>
   </head>
@@ -43,33 +46,75 @@
     <header class="site-header">
       <div class="shell header-inner">
         <a class="wordmark" href="#top" aria-label="Ernest Sebastian, home">ES</a>
-        <nav aria-label="Main navigation">
-          <a href="#work">Work</a>
-          <a href="#training">Training</a>
-          <a href="#about">About</a>
-          <a href="#experience">Experience</a>
-          <a class="nav-contact" href="#contact">Contact</a>
-        </nav>
+        <div class="header-location">Blantyre, Malawi</div>
+        <a class="header-contact" href="https://wa.me/265881402533?text=Hi%20Ernest%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.">Contact me</a>
+        <button class="menu-toggle" type="button" aria-controls="site-menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
       </div>
+      <noscript>
+        <nav class="shell fallback-nav" aria-label="Main navigation">
+          <a href="#services">What I do</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#training">Training</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </noscript>
     </header>
-
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-title">
-        <div class="hero-inner shell">
+        <div class="shell">
           <div class="hero-stage">
-          <div class="hero-copy">
-            <p class="eyebrow">Blantyre, Malawi</p>
-            <p class="hero-statement">Software engineer<br><span>&amp; product designer.</span></p>
-            <p class="hero-intro">I build web and mobile products, payment integrations and backend systems.</p>
-            <a class="button" href="#work">Explore my work</a>
-          </div>
-          <figure class="portrait">
-            <div class="portrait-frame">
-              <img src="assets/ernest-cutout.png" alt="Portrait of Ernest Sebastian" width="1254" height="1254" fetchpriority="high">
+            <h1 id="hero-title">Ernest Sebastian</h1>
+            <div class="hero-copy">
+              <svg class="hero-globe" viewBox="0 0 80 48" aria-hidden="true">
+                <ellipse cx="40" cy="24" rx="38" ry="22"/><ellipse cx="40" cy="24" rx="23" ry="22"/>
+                <ellipse cx="40" cy="24" rx="8" ry="22"/><path d="M2 24h76"/>
+              </svg>
+              <p class="hero-statement">Software engineer and programming teacher</p>
+              <p class="hero-intro">I build digital products, payment APIs and distributed systems.</p>
             </div>
-          </figure>
           </div>
-          <h1 id="hero-title">Ernest Sebastian</h1>
+          <div class="hero-collage">
+            <div class="collage-window" aria-hidden="true">
+              <div class="collage-tiles">
+              <img src="assets/pashello-trust.jpg" alt="">
+              <img src="assets/korvexa-calendar.jpg" alt="">
+              <img src="assets/mitengo.jpg" alt="">
+              <img src="assets/brucke.webp" alt="">
+              <img src="assets/bright-foundation.jpg" alt="">
+              <img src="assets/ngala-training.jpg" alt="">
+              </div>
+            </div>
+            <a class="hero-badge" href="#work" aria-label="Explore selected work">
+              <svg viewBox="0 0 120 120" aria-hidden="true">
+                <defs><path id="badge-circle" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+                <circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="34"/>
+                <text><textPath href="#badge-circle">ERNEST SEBASTIAN · SOFTWARE ENGINEER · </textPath></text>
+                <text class="badge-mark" x="60" y="67" text-anchor="middle">ES</text>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="services" aria-labelledby="services-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="services-title">What I do</h2></div>
+          <div class="services-layout">
+            <div class="service-list">
+              <button class="service-item is-active" type="button" aria-pressed="true" data-service="0"><strong>Backend engineering</strong><span>APIs, payments and reconciliation</span></button>
+              <button class="service-item" type="button" aria-pressed="false" data-service="1"><strong>Distributed systems</strong><span>Systems integration and services</span></button>
+              <button class="service-item" type="button" aria-pressed="false" data-service="2"><strong>Web &amp; mobile</strong><span>Product design and development</span></button>
+              <button class="service-item" type="button" aria-pressed="false" data-service="3"><strong>Programming teaching</strong><span>Computer literacy and technical training</span></button>
+            </div>
+            <div class="service-visual" aria-hidden="true">
+              <img class="is-active" data-preview="0" src="assets/brucke.webp" alt="">
+              <img data-preview="1" src="assets/distributed-visual.svg" alt="">
+              <img data-preview="2" src="assets/korvexa-calendar.jpg" alt="">
+              <img data-preview="3" src="assets/ngala-training.jpg" alt="">
+            </div>
+          </div>
         </div>
       </section>
 
@@ -96,7 +141,7 @@
               <a href="https://calendar.korvexa.dev/">
                 <div class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></div>
                 <p class="eyebrow">Web product</p>
-                <h3>Korvexa Calendar</h3>
+                <h3 class="brand-title"><img src="assets/brands/korvexa.ico" alt="" width="32" height="32">Korvexa Calendar</h3>
                 <p>Technology events, funding and opportunities.</p>
               </a>
             </article>
@@ -104,7 +149,7 @@
               <a href="https://pashellotrust.org/">
                 <div class="project-image"><img src="assets/pashello-trust.jpg" alt="" width="1280" height="720" loading="lazy"></div>
                 <p class="eyebrow">Website</p>
-                <h3>Pashello Trust</h3>
+                <h3 class="brand-title"><img src="assets/brands/pashello.png" alt="" width="32" height="32">Pashello Trust</h3>
                 <p>A website for the trust’s community work.</p>
               </a>
             </article>
@@ -120,7 +165,7 @@
               <a href="https://mitengo-app.vercel.app/">
                 <div class="project-image"><img src="assets/mitengo.jpg" alt="" width="1280" height="720" loading="lazy"></div>
                 <p class="eyebrow">Digital platform</p>
-                <h3>Mitengo</h3>
+                <h3 class="brand-title"><img src="assets/brands/mitengo.svg" alt="" width="32" height="32">Mitengo</h3>
                 <p>Tree gifting and connections to local growers.</p>
               </a>
             </article>
@@ -129,13 +174,86 @@
             <h3>More work</h3>
             <ul>
               <li><span>Akumudzi</span><span>Website</span></li>
-              <li><span>IconGen</span><span>App icon generator</span></li>
-              <li><span>Sygenius</span><span>Software product</span></li>
-              <li><a href="https://paychangu.com/">PayChangu</a><span>Payments and apps</span></li>
+              <li><a href="https://icongen.korvexa.dev/">IconGen</a><span>App icon generator</span></li>
               <li><span>Reconciliation systems</span><span>Backend engineering</span></li>
               <li><span>Payment APIs</span><span>Backend engineering</span></li>
-              <li><a href="https://play.google.com/store/apps/details?id=com.stacklabs.nyumba">Nyumba265</a><span>Mobile application</span></li>
             </ul>
+            <p class="collaboration">I’ve worked with <a href="https://paychangu.com/">PayChangu</a> and Sygenius on several projects and APIs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about" aria-labelledby="about-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="about-title">About me</h2></div>
+          <div class="about-layout">
+            <figure class="about-figure">
+              <div class="strip-image" role="img" aria-label="Portrait of Ernest Sebastian">
+                <span class="image-strip" style="--strip: 0"><img src="assets/ernest-portrait.jpg" alt="" loading="lazy"></span>
+                <span class="image-strip" style="--strip: 1"><img src="assets/ernest-portrait.jpg" alt="" loading="lazy"></span>
+                <span class="image-strip" style="--strip: 2"><img src="assets/ernest-portrait.jpg" alt="" loading="lazy"></span>
+                <span class="image-strip" style="--strip: 3"><img src="assets/ernest-portrait.jpg" alt="" loading="lazy"></span>
+                <span class="image-strip" style="--strip: 4"><img src="assets/ernest-portrait.jpg" alt="" loading="lazy"></span>
+              </div>
+              <figcaption>Ernest Sebastian · Blantyre, Malawi</figcaption>
+            </figure>
+            <div class="about-copy">
+              <p>I’m Ernest Sebastian, a software engineer and founder of <a href="https://korvexa.dev/">Korvexa</a>, based in Blantyre, Malawi.</p>
+              <p>I work across financial technology, web and mobile development, distributed systems and product design. I also teach programming and digital skills, and have helped set up computer laboratories and training sessions in Malawi.</p>
+            <h3>Skills and capabilities</h3>
+            <p class="skill-label">Backend and systems</p>
+            <ul class="skill-logos" aria-label="Backend and systems skills">
+              <li tabindex="0"><img src="assets/skills/backend.svg" alt=""><span>Backend engineering</span></li>
+              <li tabindex="0"><img src="assets/skills/payments.svg" alt=""><span>Payment APIs</span></li>
+              <li tabindex="0"><img src="assets/skills/reconciliation.svg" alt=""><span>Reconciliation</span></li>
+              <li tabindex="0"><img src="assets/skills/integration.svg" alt=""><span>Systems integration</span></li>
+              <li tabindex="0"><img src="assets/skills/distributed.svg" alt=""><span>Distributed systems</span></li>
+            </ul>
+            <p class="skill-label">Languages and tools</p>
+            <ul class="skill-logos" aria-label="Languages and tools">
+              <li tabindex="0"><img src="assets/skills/flutter.svg" alt=""><span>Flutter</span></li>
+              <li tabindex="0"><img src="assets/skills/dart.svg" alt=""><span>Dart</span></li>
+              <li tabindex="0"><img src="assets/skills/android.svg" alt=""><span>Android</span></li>
+              <li tabindex="0"><img src="assets/skills/react.svg" alt=""><span>React</span></li>
+              <li tabindex="0"><img src="assets/skills/nodedotjs.svg" alt=""><span>Node.js</span></li>
+              <li tabindex="0"><img src="assets/skills/django.svg" alt=""><span>Django</span></li>
+              <li tabindex="0"><img src="assets/skills/firebase.svg" alt=""><span>Firebase</span></li>
+              <li tabindex="0"><img src="assets/skills/git.svg" alt=""><span>Git</span></li>
+              <li tabindex="0"><img src="assets/skills/linux.svg" alt=""><span>Linux</span></li>
+            </ul>
+            <p class="skill-label">Design and teaching</p>
+            <ul class="skill-logos" aria-label="Design and teaching skills">
+              <li tabindex="0"><img src="assets/skills/design.svg" alt=""><span>UI and UX design</span></li>
+              <li tabindex="0"><img src="assets/skills/training.svg" alt=""><span>Technical training</span></li>
+            </ul>
+            </div>
+          </div>
+          <div class="counts" aria-label="Counts of items shown in this portfolio">
+            <div><span>Featured projects shown</span><strong class="count-value" data-count="projects">5</strong></div>
+            <div><span>Training records shown</span><strong class="count-value" data-count="training">5</strong></div>
+            <div><span>Skills listed</span><strong class="count-value" data-count="skills">16</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="collaborations" aria-labelledby="collaborations-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="collaborations-title">Companies &amp; collaborators</h2></div>
+        </div>
+        <div class="brand-marquee">
+          <div class="brand-track">
+            <div class="brand-set">
+              <span><img src="assets/brands/korvexa.ico" alt="">Korvexa</span>
+              <span><img src="assets/brands/paychangu.png" alt="">PayChangu</span>
+              <span>Sygenius</span>
+              <span><img src="assets/brands/pashello.png" alt="">Pashello Trust</span>
+            </div>
+            <div class="brand-set" aria-hidden="true">
+              <span><img src="assets/brands/korvexa.ico" alt="">Korvexa</span>
+              <span><img src="assets/brands/paychangu.png" alt="">PayChangu</span>
+              <span>Sygenius</span>
+              <span><img src="assets/brands/pashello.png" alt="">Pashello Trust</span>
+            </div>
           </div>
         </div>
       </section>
@@ -223,44 +341,19 @@
         </div>
       </section>
 
-      <section class="section shell" id="about" aria-labelledby="about-title">
-        <div class="about-grid">
-          <div>
-            <p class="eyebrow">About</p>
-            <h2 id="about-title">About me</h2>
-            <figure class="field-photo">
-              <img src="assets/ngala-training.jpg" alt="Participants learning computer skills in Ngala, Malawi" width="1600" height="720" loading="lazy">
-              <figcaption>Computer literacy training · Ngala, Malawi</figcaption>
-            </figure>
-          </div>
-          <div class="about-copy">
-            <p>I’m Ernest Sebastian, a software engineer and founder of <a href="https://korvexa.dev/">Korvexa</a>, based in Blantyre, Malawi.</p>
-            <p>I work across financial technology, web and mobile development, and product design. I also teach digital skills and have helped set up computer laboratories and training sessions in Malawi.</p>
-            <h3>Skills and capabilities</h3>
-            <p class="skill-label">Backend and systems</p>
-            <ul class="skill-logos" aria-label="Backend and systems skills">
-              <li tabindex="0"><img src="assets/skills/backend.svg" alt=""><span>Backend engineering</span></li>
-              <li tabindex="0"><img src="assets/skills/payments.svg" alt=""><span>Payment APIs</span></li>
-              <li tabindex="0"><img src="assets/skills/reconciliation.svg" alt=""><span>Reconciliation</span></li>
-              <li tabindex="0"><img src="assets/skills/integration.svg" alt=""><span>Systems integration</span></li>
-            </ul>
-            <p class="skill-label">Languages and tools</p>
-            <ul class="skill-logos" aria-label="Languages and tools">
-              <li tabindex="0"><img src="assets/skills/flutter.svg" alt=""><span>Flutter</span></li>
-              <li tabindex="0"><img src="assets/skills/dart.svg" alt=""><span>Dart</span></li>
-              <li tabindex="0"><img src="assets/skills/android.svg" alt=""><span>Android</span></li>
-              <li tabindex="0"><img src="assets/skills/react.svg" alt=""><span>React</span></li>
-              <li tabindex="0"><img src="assets/skills/nodedotjs.svg" alt=""><span>Node.js</span></li>
-              <li tabindex="0"><img src="assets/skills/django.svg" alt=""><span>Django</span></li>
-              <li tabindex="0"><img src="assets/skills/firebase.svg" alt=""><span>Firebase</span></li>
-              <li tabindex="0"><img src="assets/skills/git.svg" alt=""><span>Git</span></li>
-              <li tabindex="0"><img src="assets/skills/linux.svg" alt=""><span>Linux</span></li>
-            </ul>
-            <p class="skill-label">Design and teaching</p>
-            <ul class="skill-logos" aria-label="Design and teaching skills">
-              <li tabindex="0"><img src="assets/skills/design.svg" alt=""><span>UI and UX design</span></li>
-              <li tabindex="0"><img src="assets/skills/training.svg" alt=""><span>Technical training</span></li>
-            </ul>
+      <section class="section" id="awards" aria-labelledby="awards-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="awards-title">Awards &amp; recognition</h2></div>
+          <p class="section-description">Recognition from IT Brainiacs at DMI St. John The Baptist University.</p>
+          <div class="award-list">
+            <details class="award-row">
+              <summary><span>DMI</span><strong>Best Poster Presenter</strong><span>IT Brainiacs</span></summary>
+              <div class="award-band">Award image needed</div>
+            </details>
+            <details class="award-row">
+              <summary><span>DMI</span><strong>Debugging Master</strong><span>IT Brainiacs</span></summary>
+              <div class="award-band">Award image needed</div>
+            </details>
           </div>
         </div>
       </section>
@@ -273,10 +366,8 @@
             <div>
               <h3>Experience</h3>
               <ul class="history">
-                <li><strong>Korvexa</strong><span>Founder and principal</span></li>
-                <li><strong>PayChangu</strong><span>Engineering and fintech</span></li>
+                <li><strong class="brand-title"><img src="assets/brands/korvexa.ico" alt="" width="24" height="24">Korvexa</strong><span>Founder and principal</span></li>
                 <li><strong>MobiPay Malawi</strong><span>Senior software engineer</span></li>
-                <li><strong>Sygen Malawi</strong><span>Software development</span></li>
                 <li><strong>Stack Labs</strong><span>Cross platform mobile development</span></li>
               </ul>
             </div>
@@ -284,36 +375,108 @@
               <h3>Education &amp; recognition</h3>
               <ul class="history">
                 <li><strong>African Drone and Data Academy</strong><span>Drone and Data Technology, Level 1 · 2023</span></li>
-                <li><strong>DMI St. John The Baptist University</strong><span>IT Brainiacs · Best Poster Presenter and Debugging Master</span></li>
+                <li><strong class="brand-title"><img src="assets/brands/dmi.ico" alt="" width="24" height="24">DMI St. John The Baptist University</strong><span>IT Brainiacs</span></li>
                 <li><strong>HackerRank</strong><span>Python Basic certificate · 2021</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Recognition</h3>
+              <ul class="history">
+                <li><strong>Best Poster Presenter</strong><span>DMI St. John The Baptist University · IT Brainiacs</span></li>
+                <li><strong>Debugging Master</strong><span>DMI St. John The Baptist University · IT Brainiacs</span></li>
               </ul>
             </div>
           </div>
         </div>
       </section>
 
-      <section class="section shell" id="contact" aria-labelledby="contact-title">
-        <div class="contact-grid">
-          <div>
-            <p class="eyebrow">Contact</p>
-            <h2 id="contact-title">Get in touch</h2>
-            <p>For projects and collaborations, reach me through Korvexa or my profiles.</p>
-          </div>
-          <div class="contact-links">
-            <a href="https://korvexa.dev/contact">Contact via Korvexa</a>
-            <a href="https://github.com/Xebastian">GitHub</a>
-            <a href="https://www.linkedin.com/in/sebastianernest/">LinkedIn</a>
-            <a href="https://dribbble.com/Xebar99">Dribbble</a>
+      <section class="section" id="testimonials" aria-labelledby="testimonials-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="testimonials-title">Testimonials</h2></div>
+          <div class="testimonial-stage">
+            <div class="quote-ring" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <defs><path id="quote-circle" d="M60 60m-47 0a47 47 0 1 1 94 0a47 47 0 1 1-94 0"/></defs>
+                <text><textPath href="#quote-circle">TESTIMONIALS · CONTENT NEEDED · </textPath></text>
+                <text class="quote-mark" x="60" y="78" text-anchor="middle">“</text>
+              </svg>
+            </div>
+            <div class="testimonial-placeholder"><strong>Testimonial needed</strong><span>Approved quote and attribution</span></div>
+            <div class="testimonial-placeholder"><strong>Testimonial needed</strong><span>Approved quote and attribution</span></div>
           </div>
         </div>
       </section>
-    </main>
 
+      <section class="section" id="pricing" aria-labelledby="pricing-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="pricing-title">Pricing</h2></div>
+          <div class="pricing-content">
+            <div class="period-toggle" aria-label="Pricing period">
+              <button type="button" data-period="monthly" aria-pressed="true">Monthly</button>
+              <button type="button" data-period="yearly" aria-pressed="false">Yearly</button>
+            </div>
+            <p class="price-placeholder" aria-live="polite">Monthly pricing needed</p>
+            <p class="section-description">Rates and package details have not been provided.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="quote-panel" id="quote" aria-labelledby="quote-title">
+        <div class="shell">
+          <p class="eyebrow">Fieldwork</p>
+          <blockquote>
+            <h2 id="quote-title">“I also teach people programming.”</h2>
+            <cite>Ernest Sebastian</cite>
+          </blockquote>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="faq-title">FAQ</h2></div>
+          <div class="faq-list">
+            <details class="faq-item"><summary>What do you work on?</summary><p>I build web and mobile products, backend services, payment APIs and distributed systems.</p></details>
+            <details class="faq-item"><summary>Do you teach programming?</summary><p>Yes. I teach programming and digital skills and have supported computer literacy training in Malawi.</p></details>
+            <details class="faq-item"><summary>How can I contact you?</summary><p>Use the Contact me button to open a prefilled WhatsApp message.</p></details>
+            <details class="faq-item"><summary>How much does a project cost?</summary><p>Pricing depends on the work. Send me a message to discuss your project.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="shell">
+          <div class="section-label"><h2 id="contact-title">Ready to collaborate?</h2></div>
+          <p>Have a project in mind? Send me a message on WhatsApp.</p>
+          <a class="button" href="https://wa.me/265881402533?text=Hi%20Ernest%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.">Contact me</a>
+        </div>
+      </section>
+    </main>
     <footer class="site-footer">
       <div class="shell footer-inner">
+        <div class="footer-orb" aria-hidden="true"></div>
         <span>Ernest Sebastian</span>
+        <nav aria-label="Social links">
+          <a href="https://github.com/Xebastian">GitHub</a>
+          <a href="https://www.linkedin.com/in/sebastianernest/">LinkedIn</a>
+          <a href="https://dribbble.com/Xebar99">Dribbble</a>
+        </nav>
       </div>
     </footer>
+    <dialog class="site-menu" id="site-menu" aria-label="Site navigation">
+      <div class="shell menu-inner">
+        <div class="menu-header"><a class="wordmark" href="#top">ES</a><button class="menu-close" type="button">Close</button></div>
+        <nav class="menu-links" aria-label="Main navigation">
+          <a href="#top">Home</a>
+          <a href="#services">What I do</a>
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#training">Training</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a class="menu-contact" href="https://wa.me/265881402533?text=Hi%20Ernest%2C%20I%27d%20like%20to%20discuss%20a%20project%20with%20you.">Contact me on WhatsApp</a>
+      </div>
+    </dialog>
     <input class="scroll-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="Page scroll position" hidden>
     <button class="back-to-top" type="button" hidden>Back to top</button>
     <dialog class="gallery-dialog" aria-label="Training photograph viewer">
