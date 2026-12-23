@@ -131,3 +131,19 @@ test('displayed counts describe the items in the page', () => {
     assert.ok(page.includes(`data-count="${name}">${total}</strong>`), name);
   }
 });
+
+test('hero keeps the portrait separate from the rotating badge and moving collage', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /class="hero-portrait"[\s\S]*?src="assets\/ernest-cutout.png"/);
+  assert.match(page, /class="badge-ring"/);
+  assert.match(page, /class="collage-tiles"/);
+});
+
+test('service previews name actual work and the blog and Akumudzi are linked', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.equal([...page.matchAll(/class="service-preview(?: is-active)?" data-preview=/g)].length, 4);
+  assert.match(page, /href="https:\/\/akumudzi-group\.vercel\.app\/"/);
+  assert.match(page, /href="blog\.html"/);
+  const blog = fs.readFileSync('blog.html', 'utf8');
+  assert.match(blog, /href="https:\/\/blog\.korvexa\.dev\/"/);
+});

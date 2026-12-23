@@ -15,6 +15,7 @@ Open http://localhost:8000. The page includes a full-screen menu, scroll reveals
 ## Editing
 
 - `index.html` contains the content and metadata.
+- `blog.html` links to the Korvexa blog.
 - `style.css`, `sections.css` and `training.css` contain the layout and styles.
 - `script.js` handles scrolling and the gallery. `motion.js` handles the menu, service previews, pricing switch and animations.
 - `assets/` contains local images, fonts and logos.
@@ -37,6 +38,8 @@ The animated numbers count featured projects, training records and skills curren
 Bricolage Grotesque and DM Sans are included with their font licenses in `assets/`. Skill brand marks come from [Simple Icons](https://simpleicons.org/) and are colored for the dark background. The icon license is in `assets/skills/LICENSE.md`.
 
 The Korvexa, Pashello Trust and Mitengo icons come from their existing project assets. PayChangu and DMI icons come from [PayChangu](https://paychangu.com/) and [DMI](https://www.dmisjbu.edu.mw/). Training photographs and district geometry come from the Korvexa website source.
+
+The Akumudzi photograph and brand mark come from the Akumudzi Group website source.
 
 ## Checks
 

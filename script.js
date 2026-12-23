@@ -21,6 +21,8 @@ function updateScroll() {
     if (bounds.bottom > 0 && bounds.top < window.innerHeight) {
       const shift = Math.max(0, Math.min(24, -bounds.top * 0.08));
       collage.style.setProperty('--collage-shift', shift + 'px');
+      const progress = Math.max(0, Math.min(1, (window.innerHeight - bounds.top) / (window.innerHeight + bounds.height)));
+      collage.style.setProperty('--tile-offset', 24 * (1 - progress) + 'px');
     }
   }
 
