@@ -54,7 +54,7 @@ test('navigation and scroll controls support the new page flow', () => {
 
 test('skills, project status and background have clear accessible structure', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  assert.match(page, /Brücke[\s\S]*?Coming soon/);
+  assert.doesNotMatch(page.split('class="project-grid"')[1].split('class="project-index"')[0], /Brücke/);
   assert.match(page, /class="background-tree"/);
   assert.match(page, /class="skill-logos"/);
   const logos = [...page.matchAll(/src="(assets\/skills\/[^"]+)"/g)];
@@ -181,4 +181,20 @@ test('the home hero pairs the portrait and name with centered training goals', (
   assert.match(page, /https:\/\/sdgs\.un\.org\/goals\/goal4/);
   assert.match(page, /https:\/\/sdgs\.un\.org\/goals\/goal9/);
   assert.match(page, /"homeLocation": \{ "@type": "Place", "name": "Lilongwe, Malawi" \}/);
+});
+
+test('podcast covers and requested tool logos are available locally', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const covers = [...page.matchAll(/src="(assets\/podcasts\/[^"]+)"/g)];
+  assert.equal(covers.length, 13);
+  for (const [, path] of covers) assert.ok(fs.existsSync(path), path);
+  for (const tool of ['docker', 'nestjs', 'go']) {
+    assert.match(page, new RegExp('assets/skills/' + tool + '\\.svg'));
+  }
+});
+
+test('each skills click reveals one item without advancing automatically', () => {
+  const script = fs.readFileSync('capabilities.js', 'utf8');
+  assert.match(script, /skillNames\[skillIndex\]/);
+  assert.doesNotMatch(script, /setTimeout\(showSkills/);
 });

@@ -16,56 +16,50 @@ document.querySelectorAll('.skill-logos li span').forEach((item) => {
 let skillTimer;
 let skillIndex = 0;
 
-function stopSkills() {
+function hideSkill() {
   window.clearTimeout(skillTimer);
   skillsDisplay.hidden = true;
   skillsDisplay.replaceChildren();
   skillsOrb.setAttribute('aria-expanded', 'false');
-  skillIndex = 0;
 }
 
-function showSkills() {
-  const names = skillNames.slice(skillIndex, skillIndex + 2);
-  if (!names.length) {
-    stopSkills();
-    return;
+function showSkill() {
+  const name = skillNames[skillIndex];
+  if (!name) return;
+  skillIndex = (skillIndex + 1) % skillNames.length;
+  window.clearTimeout(skillTimer);
+
+  const card = document.createElement('div');
+  card.className = 'skill-burst-item';
+  const source = skillImages.get(name.toLowerCase());
+  if (source) {
+    const icon = document.createElement('img');
+    icon.src = source;
+    icon.alt = '';
+    card.append(icon);
   }
+  const label = document.createElement('span');
+  label.textContent = name;
+  card.append(label);
 
-  const cards = names.map((name) => {
-    const card = document.createElement('div');
-    card.className = 'skill-burst-item';
-    const source = skillImages.get(name.toLowerCase());
-    if (source) {
-      const icon = document.createElement('img');
-      icon.src = source;
-      icon.alt = '';
-      card.append(icon);
-    }
-    const label = document.createElement('span');
-    label.textContent = name;
-    card.append(label);
-    return card;
-  });
-
-  skillsDisplay.replaceChildren(...cards);
+  skillsDisplay.replaceChildren(card);
   skillsDisplay.hidden = false;
+  const orb = skillsOrb.getBoundingClientRect();
+  const target = skillsDisplay.getBoundingClientRect();
+  card.style.setProperty('--shot-x', (orb.left + orb.width / 2 - target.left - target.width / 2) + 'px');
+  card.style.setProperty('--shot-y', (orb.top + orb.height / 2 - target.top - card.offsetHeight / 2) + 'px');
   skillsOrb.setAttribute('aria-expanded', 'true');
-  skillIndex += 2;
-  skillTimer = window.setTimeout(showSkills, skillsReducedMotion.matches ? 1600 : 1500);
+  skillTimer = window.setTimeout(hideSkill, skillsReducedMotion.matches ? 3500 : 2300);
 }
 
-skillsOrb.addEventListener('click', () => {
-  if (skillsOrb.getAttribute('aria-expanded') === 'true') stopSkills();
-  else showSkills();
-});
-
+skillsOrb.addEventListener('click', showSkill);
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && skillsOrb.getAttribute('aria-expanded') === 'true') stopSkills();
+  if (event.key === 'Escape') hideSkill();
 });
 
 if ('IntersectionObserver' in window) {
   const observer = new IntersectionObserver((entries) => {
-    if (!entries[0].isIntersecting) stopSkills();
+    if (!entries[0].isIntersecting) hideSkill();
   });
   observer.observe(skillsOrb);
 }

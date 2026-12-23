@@ -359,3 +359,124 @@
   .skill-logos li:hover, .skill-logos li:focus-visible,
   .skill-logos li:hover img, .skill-logos li:focus-visible img { transform: none; }
 }
+
+/* Project cards */
+.project-grid .project:nth-child(n) {
+  grid-column: auto;
+  margin-top: 0;
+}
+
+.project-grid .project:nth-child(n) .project-image { aspect-ratio: 1.65; }
+.project-grid .project:nth-child(n) h3 { font-size: clamp(24px, 2.6vw, 40px); }
+
+@media (min-width: 700px) {
+  .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .project-grid .project:last-child { grid-column: 1 / -1; width: calc((100% - clamp(24px, 4vw, 64px)) / 2); justify-self: center; }
+}
+
+@media (min-width: 1050px) {
+  .project-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .project-grid .project:nth-child(n) { grid-column: span 2; width: auto; }
+  .project-grid .project:nth-last-child(2) { grid-column: 2 / span 2; }
+  .project-grid .project:last-child { grid-column: 4 / span 2; }
+}
+
+.project-index { margin-top: clamp(64px, 9vw, 140px); }
+.project-index ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+  gap: clamp(16px, 2.5vw, 36px);
+  margin-top: 24px;
+}
+
+.project-index li { display: block; padding: 0; border: 0; }
+.project-index li > a, .project-index li > div {
+  display: grid;
+  gap: 16px;
+  text-decoration: none;
+}
+
+.more-art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.65;
+  border-radius: clamp(12px, 2vw, 28px);
+  background: radial-gradient(ellipse at 30% 15%, #664638, #292522 55%, #1b1a19);
+  overflow: hidden;
+}
+
+.project-index li:nth-child(2) .more-art { background: radial-gradient(ellipse at 30% 15%, #3f5268, #242b36 55%, #191b21); }
+.project-index li:nth-child(3) .more-art { background: radial-gradient(ellipse at 30% 15%, #5d4562, #302534 55%, #1e1921); }
+.more-art img { width: 28%; max-width: 100px; transition: transform 350ms var(--ease); }
+.project-index a:hover .more-art img, .project-index a:focus-visible .more-art img { transform: scale(1.15) rotate(-5deg); }
+.project-index strong, .project-index small { display: block; }
+.project-index strong { font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.04em; }
+.project-index small { margin-top: 4px; color: var(--muted); font-size: 14px; }
+
+/* Keep section spacing without decorative rules. */
+.section-label, .section-heading, .training-heading, .history li,
+.background-tree > div, .counts > div, .site-footer, .training-record,
+.brand-marquee, .award-list, .award-row, .faq-list, .faq-item,
+.training-nav a, .podcast-list li { border: 0; }
+
+/* Enlarged cover preview sits above the shelf and is never clipped by it. */
+.book-preview {
+  position: fixed;
+  z-index: 25;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #191817;
+  box-shadow: 0 16px 55px #000a;
+  pointer-events: none;
+}
+
+.book-preview[hidden] { display: none; }
+.book-preview img { display: block; width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.book-preview span { display: block; padding: 9px 12px; color: white; font-size: 14px; font-weight: 700; }
+
+.podcast-list ul {
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 14px 24px;
+}
+.podcast-list li { display: flex; align-items: center; gap: 12px; padding: 0; color: var(--ink); font-weight: 700; }
+.podcast-list img { width: clamp(52px, 6vw, 80px); height: clamp(52px, 6vw, 80px); flex: none; border-radius: 9px; object-fit: cover; }
+
+.is-horizontal .training-record { opacity: .65; }
+.is-horizontal .training-record.is-current { opacity: 1; }
+.is-horizontal .training-gallery { height: min(49svh, 500px); }
+.map-pins circle.is-current { transform: scale(1.25); transform-box: fill-box; transform-origin: center; }
+
+.testimonial-placeholder { text-align: center; border: 0; }
+.testimonial-placeholder::before {
+  content: "“";
+  display: block;
+  color: var(--accent);
+  font: 800 clamp(64px, 7vw, 104px)/.8 "Bricolage Grotesque", sans-serif;
+}
+.quote-ring .quote-mark { font-size: 76px; }
+
+@media (max-width: 849px) {
+  .is-horizontal .training-gallery { height: min(38svh, 340px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project.will-reveal .project-image { clip-path: inset(0 round 20px); transition: clip-path 850ms var(--ease) var(--delay, 0ms); }
+  .project.will-reveal:not(.is-visible) .project-image { clip-path: inset(12% 0 0 round 20px); }
+  .project.will-reveal:not(.is-visible) .project-image img { transform: scale(1.08); }
+  .is-horizontal .training-record { transition: opacity 400ms var(--ease); }
+  .book-preview:not([hidden]) { animation: book-appear 180ms var(--ease) both; }
+}
+
+@keyframes book-appear {
+  from { opacity: 0; transform: scale(.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.is-horizontal .training-gallery { transform: scale(.96); }
+.is-horizontal .training-record.is-current .training-gallery { transform: scale(1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-horizontal .training-gallery { transition: transform 450ms var(--ease); }
+}
+
+.brand-marquee { border: 0; }

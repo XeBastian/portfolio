@@ -2,7 +2,7 @@
   position: absolute;
   top: 14%;
   left: 50%;
-  width: clamp(80px, 13vw, 180px);
+  width: clamp(100px, 13vw, 180px);
   aspect-ratio: 1;
   padding: 0;
   border: 0;
@@ -13,7 +13,13 @@
   cursor: pointer;
 }
 
-.footer-orb span {
+.footer-orb strong {
+  color: #231007;
+  font-size: clamp(16px, 2vw, 25px);
+  text-shadow: 0 1px 8px #ffcf9d88;
+}
+
+.footer-orb > span {
   position: absolute;
   top: calc(100% + 10px);
   left: 50%;
@@ -24,6 +30,17 @@
   transform: translateX(-50%);
 }
 
+.footer-orb::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 2px solid #f1784277;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.footer-orb:hover, .footer-orb:focus-visible { outline: 3px solid #ffae73; outline-offset: 8px; }
+
 .skills-display {
   position: fixed;
   z-index: 30;
@@ -31,8 +48,7 @@
   left: 50%;
   display: flex;
   justify-content: center;
-  gap: clamp(12px, 3vw, 48px);
-  width: min(900px, calc(100% - 32px));
+  width: min(600px, calc(100% - 32px));
   transform: translateX(-50%);
   pointer-events: none;
 }
@@ -42,29 +58,24 @@
 .skill-burst-item {
   display: grid;
   justify-items: center;
-  align-content: center;
   gap: 12px;
-  flex: 1 1 0;
-  min-width: 0;
-  padding: clamp(14px, 3vw, 32px);
-  border: 1px solid #f1784266;
-  border-radius: 20px;
-  background: #151514f2;
+  width: 100%;
+  padding: clamp(20px, 3vw, 36px);
+  border-radius: 24px;
+  background: #151514f5;
   color: var(--ink);
   text-align: center;
-  font: 800 clamp(22px, 3.5vw, 48px)/1.08 "Bricolage Grotesque", sans-serif;
+  font: 800 clamp(26px, 4vw, 54px)/1.08 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.05em;
   box-shadow: 0 8px 48px #0008;
 }
 
-.skill-burst-item img {
-  width: clamp(38px, 6vw, 80px);
-  height: clamp(38px, 6vw, 80px);
-}
+.skill-burst-item img { width: clamp(48px, 8vw, 96px); height: clamp(48px, 8vw, 96px); }
 
 @media (prefers-reduced-motion: no-preference) {
   .footer-orb { animation: orb-glow 3s ease-in-out infinite alternate; }
-  .skill-burst-item { animation: skill-appear 1500ms ease both; }
+  .footer-orb::after { animation: orb-ring 2s ease-out infinite; }
+  .skill-burst-item { animation: skill-shot 2300ms cubic-bezier(.2,.75,.2,1) both; }
 }
 
 @keyframes orb-glow {
@@ -72,8 +83,14 @@
   to { box-shadow: 0 0 70px #ef683780, 0 0 150px #ef68374d; }
 }
 
-@keyframes skill-appear {
-  0% { opacity: 0; transform: translateY(32px) scale(.75); }
-  18%, 72% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-18px) scale(1.04); }
+@keyframes orb-ring {
+  from { transform: scale(.96); opacity: .9; }
+  to { transform: scale(1.23); opacity: 0; }
+}
+
+@keyframes skill-shot {
+  0% { opacity: 0; transform: translate(var(--shot-x), var(--shot-y)) scale(.06) rotate(-35deg); }
+  22% { opacity: 1; transform: translate(0, 0) scale(1.12) rotate(5deg); }
+  34%, 74% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: translateY(-20px) scale(.88); }
 }
