@@ -2,7 +2,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if ('IntersectionObserver' in window && !reducedMotion.matches) {
   const scenes = document.querySelectorAll(
-    '.section-heading, .project, .project-index, .training-heading, .training-record h3, .training-gallery, .about-grid, .background-grid, .contact-grid'
+    '.section-heading, .project, .project-index, .training-heading, .training-record h3, .training-gallery, .about-grid, .background-tree, .contact-grid'
   );
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -23,7 +23,11 @@ if ('IntersectionObserver' in window && !reducedMotion.matches) {
   });
 }
 
-const progress = document.querySelector('.scroll-progress');
+const slider = document.querySelector('.scroll-slider');
+const backToTop = document.querySelector('.back-to-top');
+const portrait = document.querySelector('.portrait');
+const sections = [...document.querySelectorAll('main > section[id]')];
+const navigation = [...document.querySelectorAll('.header-inner nav a')];
 const records = [...document.querySelectorAll('.training-record')];
 const recordLinks = [...document.querySelectorAll('.training-nav a')];
 let scrollFrame = 0;
@@ -31,7 +35,22 @@ let scrollFrame = 0;
 function updateScroll() {
   const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
   const fraction = pageHeight > 0 ? window.scrollY / pageHeight : 0;
-  progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, fraction)) + ')';
+  slider.hidden = pageHeight <= 0;
+  slider.value = Math.min(100, Math.max(0, fraction * 100));
+  backToTop.hidden = window.scrollY < 450;
+
+  if (!reducedMotion.matches) {
+    portrait.style.setProperty('--portrait-shift', Math.min(window.scrollY * 0.12, 30) + 'px');
+  }
+
+  let currentSection = '';
+  sections.forEach((section) => {
+    if (section.getBoundingClientRect().top < 130) currentSection = section.id;
+  });
+  navigation.forEach((link) => {
+    if (link.hash === '#' + currentSection) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
 
   let active = records[0];
   records.forEach((record) => {
@@ -50,6 +69,14 @@ function requestScrollUpdate() {
 
 window.addEventListener('scroll', requestScrollUpdate, { passive: true });
 window.addEventListener('resize', requestScrollUpdate);
+slider.addEventListener('input', () => {
+  const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+  window.scrollTo({ top: pageHeight * Number(slider.value) / 100, behavior: 'instant' });
+});
+backToTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  document.querySelector('.wordmark').focus({ preventScroll: true });
+});
 requestScrollUpdate();
 
 const button = document.querySelector('.hero .button');
@@ -83,7 +110,7 @@ function showImage(index) {
   image.src = link.href;
   image.alt = thumbnail.alt;
   caption.textContent = thumbnail.alt;
-  count.textContent = (currentImage + 1) + ' / ' + gallery.length;
+  count.textContent = (currentImage + 1) + ' of ' + gallery.length;
 }
 
 if (typeof dialog.showModal === 'function') {

@@ -42,3 +42,22 @@ test('training records have navigation and local galleries', () => {
   assert.ok(fs.existsSync('training.css'));
   assert.ok(fs.existsSync('assets/anton-regular.ttf'));
 });
+
+test('navigation and scroll controls support the new page flow', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const styles = fs.readFileSync('style.css', 'utf8');
+  assert.match(page, /class="scroll-slider"[^>]*type="range"/);
+  assert.match(page, /class="back-to-top"[^>]*type="button"/);
+  assert.match(styles, /\.site-header\s*{[^}]*position:\s*sticky/s);
+  assert.doesNotMatch(page, /Personal portfolio|Founder, Korvexa|\d\d \/ |[↗↘↑←→]/);
+});
+
+test('skills, project status and background have clear accessible structure', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /Brücke[\s\S]*?Coming soon/);
+  assert.match(page, /class="background-tree"/);
+  assert.match(page, /class="skill-logos"/);
+  const logos = [...page.matchAll(/src="(assets\/skills\/[^"]+)"/g)];
+  assert.ok(logos.length >= 8);
+  for (const [, path] of logos) assert.ok(fs.existsSync(path), path);
+});

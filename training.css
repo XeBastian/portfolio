@@ -58,7 +58,7 @@
 }
 
 .training-record {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 90px;
   padding-block: 32px;
   border-top: 1px solid var(--line);
 }
@@ -177,7 +177,7 @@
   .training-sidebar {
     display: block;
     position: sticky;
-    top: 24px;
+    top: 98px;
   }
 
   .training-map {
