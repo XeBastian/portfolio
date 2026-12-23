@@ -128,9 +128,11 @@ test('displayed counts describe the items in the page', () => {
     training: count(/class="training-record"/g),
     skills: count(/<li tabindex="0"><img src="assets\/skills\//g)
   };
-  for (const [name, total] of Object.entries(expected)) {
-    assert.ok(page.includes(`data-count="${name}">${total}</strong>`), name);
+  for (const name of ['projects', 'training']) {
+    assert.ok(page.includes(`data-count="${name}">${expected[name]}</strong>`), name);
   }
+  assert.ok(expected.skills >= 5);
+  assert.ok(page.includes('data-count="skills" data-minimum="5">5+</strong>'));
 });
 
 test('hero keeps the portrait separate from the rotating badge and moving collage', () => {
@@ -250,4 +252,15 @@ test('the portfolio uses the scalable ES monogram', () => {
   }
   assert.match(page, /src="assets\/brand\/es-mark-light.svg"/);
   assert.match(page, /href="assets\/favicon.svg"/);
+});
+
+test('education and collaborator logos are included', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  for (const name of ['must.png', 'mhs.png']) {
+    assert.ok(page.includes('assets/brands/' + name), name);
+    assert.ok(fs.existsSync('assets/brands/' + name), name);
+  }
+  for (const company of ['PayChangu', 'MobiPay Malawi', 'Sygen', 'Stack Labs']) {
+    assert.ok(page.includes(company), company);
+  }
 });

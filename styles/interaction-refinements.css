@@ -187,3 +187,20 @@
 }
 
 .brand-marquee { border: 0; }
+
+.counts > div { justify-items: center; text-align: center; }
+.count-value { text-align: center; }
+
+.skill-logos li:hover, .skill-logos li:focus-visible { z-index: 4; transform: scale(1.8); }
+.skill-logos li:hover img, .skill-logos li:focus-visible img { transform: scale(1.18); }
+
+.training-heading h2 { font-size: clamp(36px, 6vw, 88px); }
+.training-heading .eyebrow { font-size: clamp(15px, 1.7vw, 23px); }
+
+.testimonial-organization { display: inline-flex; align-items: center; gap: 8px; }
+.testimonial-organization img { border-radius: 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-logos li:hover, .skill-logos li:focus-visible,
+  .skill-logos li:hover img, .skill-logos li:focus-visible img { transform: none; }
+}

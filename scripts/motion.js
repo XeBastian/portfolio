@@ -6,26 +6,33 @@ const counts = {
   skills: document.querySelectorAll('.skill-logos li').length
 };
 
-function animateCount(element) {
+function displayCount(element) {
   const total = counts[element.dataset.count];
+  const minimum = Number(element.dataset.minimum);
+  return minimum && total >= minimum ? { value: minimum, suffix: '+' } : { value: total, suffix: '' };
+}
+
+function animateCount(element) {
+  const { value: total, suffix } = displayCount(element);
   const number = document.createElement('span');
   number.setAttribute('aria-hidden', 'true');
   const accessible = document.createElement('span');
   accessible.className = 'visually-hidden';
-  accessible.textContent = total;
+  accessible.textContent = total + suffix;
   element.replaceChildren(number, accessible);
   let start;
   function tick(time) {
     if (start === undefined) start = time;
     const progress = Math.min((time - start) / 1100, 1);
-    number.textContent = Math.round(total * (1 - Math.pow(1 - progress, 3)));
+    number.textContent = Math.round(total * (1 - Math.pow(1 - progress, 3))) + (progress === 1 ? suffix : '');
     if (progress < 1) window.requestAnimationFrame(tick);
   }
   window.requestAnimationFrame(tick);
 }
 
 document.querySelectorAll('.count-value').forEach((element) => {
-  element.textContent = counts[element.dataset.count];
+  const { value, suffix } = displayCount(element);
+  element.textContent = value + suffix;
 });
 
 if ('IntersectionObserver' in window && !motionPreference.matches) {
