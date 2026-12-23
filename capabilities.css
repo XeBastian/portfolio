@@ -1,0 +1,103 @@
+.footer-orb {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  width: clamp(80px, 13vw, 180px);
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 25%, #ffcf9d, #f17842 36%, #a6320c 67%, #33130b 100%);
+  box-shadow: 0 0 55px #ef68375c, 0 0 120px #ef683733;
+  transform: translateX(-50%);
+  cursor: pointer;
+}
+
+.footer-orb span {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.capabilities-dialog {
+  width: min(850px, calc(100% - 32px));
+  max-height: 85dvh;
+  padding: clamp(20px, 4vw, 48px);
+  border: 1px solid #70432c;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 50% 110%, #522511, var(--hero) 48%);
+  color: var(--ink);
+  box-shadow: 0 0 80px #f1784240;
+}
+
+.capabilities-dialog::backdrop { background: #080706b8; }
+
+.capabilities-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.capabilities-heading h2 {
+  font-size: clamp(30px, 5vw, 64px);
+  letter-spacing: -.06em;
+}
+
+.capabilities-close {
+  padding: 8px 16px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--soft);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.capabilities-groups {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.capabilities-groups h3 {
+  margin-bottom: 10px;
+  color: var(--accent-dark);
+  font-size: 19px;
+  letter-spacing: -.03em;
+}
+
+.capabilities-groups ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.capabilities-groups li { color: var(--ink); }
+
+@media (min-width: 650px) {
+  .capabilities-groups { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-orb { animation: orb-glow 3s ease-in-out infinite alternate; }
+  .capabilities-dialog[open] { animation: genie-open 480ms var(--ease) both; }
+  .capabilities-dialog.is-closing { animation-direction: reverse; }
+}
+
+@keyframes orb-glow {
+  from { box-shadow: 0 0 40px #ef68374d, 0 0 95px #ef68372b; }
+  to { box-shadow: 0 0 70px #ef683780, 0 0 150px #ef68374d; }
+}
+
+@keyframes genie-open {
+  0% { opacity: 0; transform: translate(var(--orb-x, 0px), var(--orb-y, 0px)) scale(.04, .08); }
+  75% { opacity: 1; transform: scale(1.025, 1.04); }
+  100% { opacity: 1; transform: scale(1); }
+}

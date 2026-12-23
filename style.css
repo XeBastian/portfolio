@@ -540,10 +540,10 @@ figcaption { margin-top: 8px; font-size: 12px; }
   border-top: 1px solid var(--line);
 }
 
-.counts span { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+.counts > div > span { color: var(--muted); font-size: clamp(14px, 1.3vw, 18px); text-transform: uppercase; }
 
 .count-value {
-  font: 800 clamp(48px, 8vw, 110px)/1 "Bricolage Grotesque", sans-serif;
+  font: 800 clamp(80px, 13vw, 180px)/.88 "Bricolage Grotesque", sans-serif;
   letter-spacing: -.075em;
 }
 
@@ -585,18 +585,6 @@ figcaption { margin-top: 8px; font-size: 12px; }
 }
 
 .footer-inner nav { display: flex; flex-wrap: wrap; gap: 16px; }
-
-.footer-orb {
-  position: absolute;
-  top: 14%;
-  left: 50%;
-  width: clamp(80px, 13vw, 180px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 25%, #ffcf9d, #f17842 36%, #a6320c 67%, #33130b 100%);
-  box-shadow: 0 0 55px #ef68375c, 0 0 120px #ef683733;
-  transform: translateX(-50%);
-}
 
 .scroll-slider, .back-to-top { position: fixed; z-index: 10; }
 

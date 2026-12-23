@@ -16,8 +16,9 @@ Open http://localhost:8000. The page includes a full-screen menu, scroll reveals
 
 - `index.html` contains the content and metadata.
 - `blog.html` links to the Korvexa blog.
-- `style.css`, `sections.css` and `training.css` contain the layout and styles.
+- `style.css`, `sections.css`, `training.css` and `capabilities.css` contain the layout and styles.
 - `script.js` handles scrolling and the gallery. `motion.js` handles the menu, service previews, pricing switch and animations.
+- `capabilities.js` opens and closes the skills panel from the footer orb.
 - `assets/` contains local images, fonts and logos.
 
 The WhatsApp links use Malawi’s country code, +265, and the supplied number 0881402533. They open a prefilled message. Update the links when the calendar is ready.
@@ -40,6 +41,8 @@ Bricolage Grotesque and DM Sans are included with their font licenses in `assets
 The Korvexa, Pashello Trust and Mitengo icons come from their existing project assets. PayChangu and DMI icons come from [PayChangu](https://paychangu.com/) and [DMI](https://www.dmisjbu.edu.mw/). Training photographs and district geometry come from the Korvexa website source.
 
 The Akumudzi photograph and brand mark come from the Akumudzi Group website source.
+
+The Sygen entry uses the [SyGenius app icon](https://play.google.com/store/apps/details?id=com.sygenmw.sygenius) as a related product mark. Replace it with the company logo when available. The MobiPay wordmark comes from its [Malawi company profile](https://mw.linkedin.com/company/mobipaymalawi). The HackerRank icon comes from its [website](https://www.hackerrank.com/).
 
 ## Checks
 

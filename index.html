@@ -18,8 +18,10 @@
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="training.css">
     <link rel="stylesheet" href="sections.css">
+    <link rel="stylesheet" href="capabilities.css">
     <script src="script.js" defer></script>
     <script src="motion.js" defer></script>
+    <script src="capabilities.js" defer></script>
     <noscript><style>.menu-toggle { display: none; }</style></noscript>
     <script type="application/ld+json">
       {
@@ -206,7 +208,6 @@
               <li><span>Reconciliation systems</span><span>Backend engineering</span></li>
               <li><span>Payment APIs</span><span>Backend engineering</span></li>
             </ul>
-            <p class="collaboration">I’ve worked with <a href="https://paychangu.com/">PayChangu</a> and Sygenius on several projects and APIs.</p>
           </div>
         </div>
       </section>
@@ -273,13 +274,15 @@
             <div class="brand-set">
               <span><img src="assets/brands/korvexa.ico" alt="">Korvexa</span>
               <span><img src="assets/brands/paychangu.png" alt="">PayChangu</span>
-              <span>Sygenius</span>
+              <span title="SyGenius app icon"><img src="assets/brands/sygenius.png" alt="">Sygen</span>
+              <span><img class="brand-wordmark" src="assets/brands/mobipay.jpg" alt="MobiPay"></span>
               <span><img src="assets/brands/pashello.png" alt="">Pashello Trust</span>
             </div>
             <div class="brand-set" aria-hidden="true">
               <span><img src="assets/brands/korvexa.ico" alt="">Korvexa</span>
               <span><img src="assets/brands/paychangu.png" alt="">PayChangu</span>
-              <span>Sygenius</span>
+              <span title="SyGenius app icon"><img src="assets/brands/sygenius.png" alt="">Sygen</span>
+              <span><img class="brand-wordmark" src="assets/brands/mobipay.jpg" alt="MobiPay"></span>
               <span><img src="assets/brands/pashello.png" alt="">Pashello Trust</span>
             </div>
           </div>
@@ -395,7 +398,7 @@
               <h3>Experience</h3>
               <ul class="history">
                 <li><strong class="brand-title"><img src="assets/brands/korvexa.ico" alt="" width="24" height="24">Korvexa</strong><span>Founder and principal</span></li>
-                <li><strong>MobiPay Malawi</strong><span>Senior software engineer</span></li>
+                <li><strong class="brand-title"><img class="brand-wordmark" src="assets/brands/mobipay.jpg" alt="" width="48" height="24">MobiPay Malawi</strong><span>Senior software engineer</span></li>
                 <li><strong>Stack Labs</strong><span>Cross platform mobile development</span></li>
               </ul>
             </div>
@@ -404,7 +407,7 @@
               <ul class="history">
                 <li><strong>African Drone and Data Academy</strong><span>Drone and Data Technology, Level 1 · 2023</span></li>
                 <li><strong class="brand-title"><img src="assets/brands/dmi.ico" alt="" width="24" height="24">DMI St. John The Baptist University</strong><span>IT Brainiacs</span></li>
-                <li><strong>HackerRank</strong><span>Python Basic certificate · 2021</span></li>
+                <li><strong class="brand-title"><img src="assets/brands/hackerrank.png" alt="" width="24" height="24">HackerRank</strong><span>Python Basic certificate · 2021</span></li>
               </ul>
             </div>
             <div>
@@ -453,7 +456,7 @@
         <div class="shell">
           <p class="eyebrow">Fieldwork</p>
           <blockquote>
-            <h2 id="quote-title">“I also teach people programming.”</h2>
+            <h2 id="quote-title">“I have always enjoyed sharing the little knowledge I gain every single day with others.”</h2>
             <cite>Ernest Sebastian</cite>
           </blockquote>
         </div>
@@ -481,7 +484,9 @@
     </main>
     <footer class="site-footer">
       <div class="shell footer-inner">
-        <div class="footer-orb" aria-hidden="true"></div>
+        <button class="footer-orb" type="button" aria-label="Explore my skills" aria-controls="capabilities-dialog" aria-expanded="false">
+          <span>Explore my skills</span>
+        </button>
         <span>Ernest Sebastian</span>
         <nav aria-label="Social links">
           <a href="https://github.com/Xebastian">GitHub</a>
@@ -491,6 +496,50 @@
         </nav>
       </div>
     </footer>
+    <dialog class="capabilities-dialog" id="capabilities-dialog" aria-labelledby="capabilities-title">
+      <div class="capabilities-heading">
+        <h2 id="capabilities-title">What I work with</h2>
+        <button class="capabilities-close" type="button" autofocus>Close</button>
+      </div>
+      <div class="capabilities-groups">
+        <section>
+          <h3>Infrastructure &amp; systems</h3>
+          <ul>
+            <li>Infrastructure management</li>
+            <li>Docker</li>
+            <li>Distributed systems</li>
+            <li>Linux</li>
+            <li>Systems integration</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Backend &amp; payments</h3>
+          <ul>
+            <li>NestJS</li>
+            <li>Node.js</li>
+            <li>Go</li>
+            <li>API security</li>
+            <li>Idempotency</li>
+            <li>Reconciliation</li>
+            <li>Payment APIs</li>
+            <li>Money transfers</li>
+            <li>Bill payments</li>
+            <li>Django</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Products &amp; teaching</h3>
+          <ul>
+            <li>Flutter</li>
+            <li>Dart</li>
+            <li>Mobile apps</li>
+            <li>Web development</li>
+            <li>Product design</li>
+            <li>Programming teaching</li>
+          </ul>
+        </section>
+      </div>
+    </dialog>
     <dialog class="site-menu" id="site-menu" aria-label="Site navigation">
       <div class="shell menu-inner">
         <div class="menu-header"><a class="wordmark" href="#top">ES</a><button class="menu-close" type="button">Close</button></div>

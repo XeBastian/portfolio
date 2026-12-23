@@ -77,7 +77,7 @@ test('portfolio reflects collaborations and programming teaching', () => {
   const page = fs.readFileSync('index.html', 'utf8');
   assert.doesNotMatch(page, /Nyumba265/);
   assert.match(page, /https:\/\/icongen\.korvexa\.dev\//);
-  assert.match(page, /Sygenius[\s\S]*PayChangu|PayChangu[\s\S]*Sygenius/);
+  assert.match(page, /Sygen[\s\S]*PayChangu|PayChangu[\s\S]*Sygen/);
   assert.match(page, /teach programming/i);
   assert.match(page, /distributed systems/i);
   assert.ok(fs.existsSync('assets/bricolage-grotesque-800.ttf'));
@@ -146,4 +146,28 @@ test('service previews name actual work and the blog and Akumudzi are linked', (
   assert.match(page, /href="blog\.html"/);
   const blog = fs.readFileSync('blog.html', 'utf8');
   assert.match(blog, /href="https:\/\/blog\.korvexa\.dev\/"/);
+});
+
+test('the glowing footer opens an accessible list of capabilities', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /<button[^>]*class="footer-orb"[^>]*aria-controls="capabilities-dialog"/);
+  assert.match(page, /<dialog[^>]*id="capabilities-dialog"/);
+  for (const skill of ['Infrastructure management', 'Docker', 'NestJS', 'API security', 'Idempotency', 'Reconciliation', 'Flutter', 'Go', 'Mobile apps']) {
+    assert.ok(page.includes(`<li>${skill}</li>`), skill);
+  }
+  assert.doesNotMatch(page, /I’ve worked with .*PayChangu.*Sygenius/);
+});
+
+test('company and certificate marks are present', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  for (const name of ['sygenius.png', 'mobipay.jpg', 'hackerrank.png']) {
+    assert.ok(page.includes('assets/brands/' + name), name);
+    assert.ok(fs.existsSync('assets/brands/' + name), name);
+  }
+});
+
+test('count labels do not shrink animated numbers', () => {
+  const styles = fs.readFileSync('style.css', 'utf8');
+  assert.match(styles, /\.counts > div > span\s*\{/);
+  assert.doesNotMatch(styles, /\.counts span\s*\{/);
 });
