@@ -3,10 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Ernest Sebastian is a software engineer, designer and founder based in Blantyre, Malawi. Explore his work and connect.">
-    <title>Ernest Sebastian — Portfolio</title>
+    <title>Ernest Sebastian | Software Engineer in Malawi</title>
+    <meta name="description" content="Ernest Sebastian is a software engineer, product designer and Korvexa founder in Malawi. Explore his work in fintech, web and mobile development.">
+    <link rel="canonical" href="https://portfolio.korvexa.dev/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Ernest Sebastian | Software Engineer">
+    <meta property="og:description" content="Explore Ernest Sebastian’s software engineering, product design and work in Malawi.">
+    <meta property="og:url" content="https://portfolio.korvexa.dev/">
+    <meta property="og:image" content="https://portfolio.korvexa.dev/assets/ernest-portrait.jpg">
+    <meta name="twitter:card" content="summary">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://portfolio.korvexa.dev/#ernest",
+        "name": "Ernest Sebastian",
+        "url": "https://portfolio.korvexa.dev/",
+        "image": "https://portfolio.korvexa.dev/assets/ernest-portrait.jpg",
+        "jobTitle": "Software Engineer",
+        "description": "Software engineer, product designer and founder of Korvexa in Malawi.",
+        "homeLocation": { "@type": "Place", "name": "Blantyre, Malawi" },
+        "sameAs": [
+          "https://github.com/Xebastian",
+          "https://www.linkedin.com/in/sebastianernest/",
+          "https://dribbble.com/Xebar99"
+        ],
+        "knowsAbout": ["Software engineering", "Payment APIs", "Backend development", "Flutter", "Web development", "Product design"]
+      }
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -16,6 +45,7 @@
         <nav aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#about">About</a>
+          <a href="#experience">Experience</a>
           <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
         </nav>
       </div>
@@ -23,85 +53,155 @@
 
     <main id="main">
       <section class="hero shell" id="top" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot"></span> Blantyre, Malawi</p>
-          <h1 id="hero-title">Ernest Sebastian</h1>
-          <p class="hero-role">Software engineer &amp; founder</p>
-          <p class="hero-intro">I build digital products and connected systems, design interfaces, and teach practical technology skills.</p>
-          <div class="hero-actions">
+        <div class="hero-stage">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="square"></span> Blantyre, Malawi</p>
+            <p class="hero-statement">Software engineer<br> &amp; product designer.</p>
+            <p class="hero-intro">I build web and mobile products, payment integrations and backend systems.</p>
             <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
-            <a class="quiet-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
           </div>
+          <figure class="portrait">
+            <div class="portrait-frame">
+              <img src="assets/ernest-portrait.jpg" alt="Portrait of Ernest Sebastian" width="1254" height="1254" fetchpriority="high">
+            </div>
+          </figure>
         </div>
-        <figure class="portrait">
-          <img src="assets/ernest-portrait.jpg" alt="Ernest Sebastian" width="1254" height="1254" fetchpriority="high">
-          <figcaption><span>Ernest Sebastian</span><span>Founder, Korvexa</span></figcaption>
-        </figure>
+        <h1 id="hero-title">Ernest Sebastian</h1>
+        <div class="hero-caption">
+          <span>Personal portfolio</span>
+          <span>Founder, Korvexa</span>
+        </div>
       </section>
 
-      <section class="work-section" id="work" aria-labelledby="work-title">
+      <section class="section work-section" id="work" aria-labelledby="work-title">
         <div class="shell">
           <div class="section-heading">
             <div>
-              <p class="eyebrow"><span class="section-number">01</span> / Projects</p>
+              <p class="eyebrow">01 / Projects</p>
               <h2 id="work-title">Selected work</h2>
             </div>
-            <p class="section-note">A selection of systems and products built through Korvexa.</p>
+            <p class="section-note">Web products, integrations and platforms I have worked on.</p>
           </div>
           <div class="project-grid">
             <article class="project">
-              <button class="project-button" type="button" data-project="brucke">
-                <span class="project-image"><img src="assets/brucke.webp" alt="" width="1536" height="1024"></span>
-                <span class="project-meta">Systems integration</span>
-                <span class="project-title">Brücke <span aria-hidden="true">↗</span></span>
-                <span class="project-description">A bridge between enterprise systems and fiscal infrastructure.</span>
-              </button>
+              <a href="https://korvexa.dev/work/brucke">
+                <div class="project-image"><img src="assets/brucke.webp" alt="" width="1536" height="1024" loading="lazy"></div>
+                <p class="eyebrow">Systems integration</p>
+                <h3>Brücke <span aria-hidden="true">↗</span></h3>
+                <p>Enterprise and fiscal systems integration.</p>
+              </a>
             </article>
             <article class="project">
-              <button class="project-button" type="button" data-project="calendar">
-                <span class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></span>
-                <span class="project-meta">Web product</span>
-                <span class="project-title">Korvexa Calendar <span aria-hidden="true">↗</span></span>
-                <span class="project-description">A calendar for technology events, funding and opportunities.</span>
-              </button>
+              <a href="https://calendar.korvexa.dev/">
+                <div class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+                <p class="eyebrow">Web product</p>
+                <h3>Korvexa Calendar <span aria-hidden="true">↗</span></h3>
+                <p>Technology events, funding and opportunities.</p>
+              </a>
             </article>
             <article class="project">
-              <button class="project-button" type="button" data-project="mitengo">
-                <span class="project-image"><img src="assets/mitengo.jpg" alt="" width="1280" height="720" loading="lazy"></span>
-                <span class="project-meta">Digital platform</span>
-                <span class="project-title">Mitengo <span aria-hidden="true">↗</span></span>
-                <span class="project-description">A tree gifting platform connecting people with local growers.</span>
-              </button>
+              <a href="https://pashellotrust.org/">
+                <div class="project-image"><img src="assets/pashello-trust.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+                <p class="eyebrow">Website</p>
+                <h3>Pashello Trust <span aria-hidden="true">↗</span></h3>
+                <p>A website for the trust’s community work.</p>
+              </a>
             </article>
+            <article class="project">
+              <a href="https://brightfoundation.vercel.app/">
+                <div class="project-image"><img src="assets/bright-foundation.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+                <p class="eyebrow">Website</p>
+                <h3>Bright Foundation <span aria-hidden="true">↗</span></h3>
+                <p>A public site for child protection and community work.</p>
+              </a>
+            </article>
+            <article class="project">
+              <a href="https://mitengo-app.vercel.app/">
+                <div class="project-image"><img src="assets/mitengo.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+                <p class="eyebrow">Digital platform</p>
+                <h3>Mitengo <span aria-hidden="true">↗</span></h3>
+                <p>Tree gifting and connections to local growers.</p>
+              </a>
+            </article>
+          </div>
+          <div class="project-index">
+            <h3>More work</h3>
+            <ul>
+              <li><span>Akumudzi</span><span>Website</span></li>
+              <li><span>IconGen</span><span>App icon generator</span></li>
+              <li><span>Sygenius</span><span>Software product</span></li>
+              <li><a href="https://paychangu.com/">PayChangu <span aria-hidden="true">↗</span></a><span>Payments and apps</span></li>
+              <li><span>Reconciliation systems</span><span>Backend engineering</span></li>
+              <li><span>Payment APIs</span><span>Backend engineering</span></li>
+              <li><a href="https://play.google.com/store/apps/details?id=com.stacklabs.nyumba">Nyumba265 <span aria-hidden="true">↗</span></a><span>Mobile application</span></li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <section class="about-section shell" id="about" aria-labelledby="about-title">
-        <figure class="field-photo">
-          <img src="assets/ngala-training.jpg" alt="Participants learning computer skills together in Ngala, Malawi" width="1600" height="720" loading="lazy">
-          <figcaption>Computer literacy training · Ngala, Malawi</figcaption>
-        </figure>
-        <div class="about-copy">
-          <p class="eyebrow"><span class="section-number">02</span> / About</p>
-          <h2 id="about-title">The work behind the work.</h2>
-          <p>I’m the founder and principal of <a href="https://korvexa.dev/">Korvexa</a>, a technology practice based in Malawi. My work spans software engineering, product design, systems integration and technical training.</p>
-          <p>I’m drawn to practical problems: making systems easier to use, connecting tools that need to work together, and helping people build digital skills.</p>
-          <a class="quiet-link" href="https://korvexa.dev/about">More about Korvexa <span aria-hidden="true">↗</span></a>
+      <section class="section shell" id="about" aria-labelledby="about-title">
+        <div class="about-grid">
+          <div>
+            <p class="eyebrow">02 / About</p>
+            <h2 id="about-title">About me</h2>
+            <figure class="field-photo">
+              <img src="assets/ngala-training.jpg" alt="Participants learning computer skills in Ngala, Malawi" width="1600" height="720" loading="lazy">
+              <figcaption>Computer literacy training · Ngala, Malawi</figcaption>
+            </figure>
+          </div>
+          <div class="about-copy">
+            <p>I’m Ernest Sebastian, a software engineer and founder of <a href="https://korvexa.dev/">Korvexa</a>, based in Blantyre, Malawi.</p>
+            <p>I work across financial technology, web and mobile development, and product design. I also teach digital skills and have helped set up computer laboratories and training sessions in Malawi.</p>
+            <h3>Skills and capabilities</h3>
+            <ul class="skills">
+              <li>Backend engineering</li><li>Payment APIs</li><li>Reconciliation</li>
+              <li>Flutter &amp; Dart</li><li>Android</li><li>React</li>
+              <li>Node.js</li><li>Django</li><li>Firebase</li>
+              <li>Git</li><li>Linux</li><li>UI and UX design</li>
+              <li>Technical training</li><li>Systems integration</li>
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section class="contact-section" id="contact" aria-labelledby="contact-title">
-        <div class="shell contact-inner">
+      <section class="section experience-section" id="experience" aria-labelledby="experience-title">
+        <div class="shell">
+          <p class="eyebrow">03 / Background</p>
+          <h2 id="experience-title">Experience &amp; education</h2>
+          <div class="background-grid">
+            <div>
+              <h3>Experience</h3>
+              <ul class="history">
+                <li><strong>Korvexa</strong><span>Founder and principal</span></li>
+                <li><strong>PayChangu</strong><span>Engineering and fintech</span></li>
+                <li><strong>MobiPay Malawi</strong><span>Senior software engineer</span></li>
+                <li><strong>Sygen Malawi</strong><span>Software development</span></li>
+                <li><strong>Stack Labs</strong><span>Cross platform mobile development</span></li>
+              </ul>
+            </div>
+            <div>
+              <h3>Education &amp; recognition</h3>
+              <ul class="history">
+                <li><strong>African Drone and Data Academy</strong><span>Drone and Data Technology, Level 1 · 2023</span></li>
+                <li><strong>DMI St. John The Baptist University</strong><span>IT Brainiacs · Best Poster Presenter and Debugging Master</span></li>
+                <li><strong>HackerRank</strong><span>Python Basic certificate · 2021</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section shell" id="contact" aria-labelledby="contact-title">
+        <div class="contact-grid">
           <div>
-            <p class="eyebrow"><span class="section-number">03</span> / Contact</p>
-            <h2 id="contact-title">Let’s talk.</h2>
-            <p>For projects, collaborations or a conversation about technology.</p>
+            <p class="eyebrow">04 / Contact</p>
+            <h2 id="contact-title">Get in touch</h2>
+            <p>For projects and collaborations, reach me through Korvexa or my profiles.</p>
           </div>
           <div class="contact-links">
             <a href="https://korvexa.dev/contact">Contact via Korvexa <span aria-hidden="true">↗</span></a>
             <a href="https://github.com/Xebastian">GitHub <span aria-hidden="true">↗</span></a>
-            <a href="https://www.linkedin.com/in/sebastianernest">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/sebastianernest/">LinkedIn <span aria-hidden="true">↗</span></a>
             <a href="https://dribbble.com/Xebar99">Dribbble <span aria-hidden="true">↗</span></a>
           </div>
         </div>
@@ -114,16 +214,5 @@
         <a href="#top">Back to top ↑</a>
       </div>
     </footer>
-
-    <dialog class="project-dialog" aria-labelledby="dialog-title">
-      <div class="dialog-content">
-        <button class="dialog-close" type="button" aria-label="Close project details">×</button>
-        <img class="dialog-image" src="assets/brucke.webp" alt="">
-        <p class="eyebrow dialog-type"></p>
-        <h2 id="dialog-title"></h2>
-        <p class="dialog-description"></p>
-        <a class="button dialog-link" href="https://korvexa.dev/">Visit project <span aria-hidden="true">↗</span></a>
-      </div>
-    </dialog>
   </body>
 </html>

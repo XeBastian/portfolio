@@ -17,3 +17,17 @@ test('local page assets exist', () => {
   assert.ok(assets.length > 3);
   for (const [, path] of assets) assert.ok(fs.existsSync(path), path);
 });
+
+test('search metadata points to the portfolio domain', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const domain = 'https://portfolio.korvexa.dev/';
+  assert.ok(page.includes(`rel="canonical" href="${domain}"`));
+  assert.ok(page.includes('name="description"'));
+  const json = page.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(json);
+  const person = JSON.parse(json[1]);
+  assert.equal(person.name, 'Ernest Sebastian');
+  assert.equal(person.url, domain);
+  assert.ok(fs.readFileSync('sitemap.xml', 'utf8').includes(`<loc>${domain}</loc>`));
+  assert.ok(fs.readFileSync('robots.txt', 'utf8').includes(`${domain}sitemap.xml`));
+});
