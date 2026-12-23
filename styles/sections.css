@@ -390,3 +390,8 @@
 }
 
 .brand-title .brand-wordmark { width: 48px; height: 24px; }
+
+.brand-set .sygen-wordmark {
+  padding: 5px 8px;
+  background: #fff;
+}

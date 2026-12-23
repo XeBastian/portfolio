@@ -162,7 +162,7 @@ test('the glowing footer reveals skills without opening a dialog', () => {
 
 test('company and certificate marks are present', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  for (const name of ['sygenius.png', 'mobipay.jpg', 'hackerrank.png']) {
+  for (const name of ['sygen.png', 'mobipay.jpg', 'hackerrank.png']) {
     assert.ok(page.includes('assets/brands/' + name), name);
     assert.ok(fs.existsSync('assets/brands/' + name), name);
   }
@@ -232,4 +232,10 @@ test('page styles and scripts live in their own directories', () => {
     assert.ok(path.startsWith('scripts/'), path);
     assert.ok(fs.existsSync(path), path);
   }
+});
+
+test('Sygen uses the company wordmark', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  assert.match(page, /assets\/brands\/sygen\.png/);
+  assert.doesNotMatch(page, /sygenius\.png/);
 });
