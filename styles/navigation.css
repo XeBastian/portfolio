@@ -14,9 +14,16 @@
 }
 
 .wordmark {
-  font: 800 30px/1 "Bricolage Grotesque", sans-serif;
-  letter-spacing: -.08em;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
   text-decoration: none;
+}
+
+.wordmark img {
+  width: 46px;
+  height: 34px;
+  object-fit: contain;
 }
 
 .header-location, .header-contact, .eyebrow, .section-label, .section-heading .eyebrow {

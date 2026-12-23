@@ -239,3 +239,15 @@ test('Sygen uses the company wordmark', () => {
   assert.match(page, /assets\/brands\/sygen\.png/);
   assert.doesNotMatch(page, /sygenius\.png/);
 });
+
+test('the portfolio uses the scalable ES monogram', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  for (const name of ['es-mark.svg', 'es-mark-light.svg']) {
+    const logo = fs.readFileSync('assets/brand/' + name, 'utf8');
+    assert.match(logo, /viewBox=/);
+    assert.match(logo, /<path /);
+    assert.doesNotMatch(logo, /<text /);
+  }
+  assert.match(page, /src="assets\/brand\/es-mark-light.svg"/);
+  assert.match(page, /href="assets\/favicon.svg"/);
+});

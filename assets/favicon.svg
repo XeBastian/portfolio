@@ -1,4 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#171717"/>
-  <text x="8" y="44" fill="#fff" font-family="Arial, sans-serif" font-size="32" font-weight="700">ES</text>
+  <rect width="64" height="64" rx="14" fill="#171717"/>
+  <g transform="translate(4 11) scale(.44)">
+  <path fill="#f6f5f2" d="M24 12H76L70 26H37L33 37H68L62 51H28L23 65H56L50 80H5Z"/>
+  <path fill="#f17842" d="M83 12H123L117 27H89C85 27 83 29 81 33L78 40H102C112 40 115 45 111 55L106 68C102 78 95 82 83 82H48L54 67H81C86 67 89 65 91 60L94 53H70C60 53 57 48 61 39L66 27C70 17 76 12 83 12Z"/>
+  </g>
 </svg>
