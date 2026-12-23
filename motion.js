@@ -97,16 +97,6 @@ window.addEventListener('scroll', () => {
   }
 }, { passive: true });
 
-const periods = [...document.querySelectorAll('[data-period]')];
-const price = document.querySelector('.price-placeholder');
-periods.forEach((button) => {
-  button.addEventListener('click', () => {
-    periods.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
-    const period = button.dataset.period;
-    price.textContent = period[0].toUpperCase() + period.slice(1) + ' pricing needed';
-  });
-});
-
 const counts = {
   projects: document.querySelectorAll('.project').length,
   training: document.querySelectorAll('.training-record').length,
@@ -160,7 +150,7 @@ if ('IntersectionObserver' in window && !motionPreference.matches) {
   });
 
   const reveals = document.querySelectorAll(
-    '.section-label, .section-heading, .project, .project-index, .training-heading, .training-gallery, .training-record h3, .about-copy > p, .about-copy > h3, .background-tree > div, .counts > div, .award-row, .testimonial-stage, .pricing-content, .faq-item, .contact-section .shell'
+    '.section-label, .section-heading, .project, .project-index, .training-heading, .training-gallery, .training-record h3, .about-copy > p, .about-copy > h3, .background-tree > div, .counts > div, .award-row, .testimonial-stage, .faq-item, .contact-section .shell'
   );
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {

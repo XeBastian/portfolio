@@ -85,7 +85,7 @@ test('portfolio reflects collaborations and programming teaching', () => {
 
 test('the reference-inspired page retains the full section sequence', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  const sections = ['top', 'services', 'work', 'about', 'collaborations', 'training', 'awards', 'experience', 'testimonials', 'pricing', 'quote', 'faq', 'contact'];
+  const sections = ['top', 'services', 'work', 'goals', 'about', 'collaborations', 'training', 'awards', 'experience', 'testimonials', 'quote', 'faq', 'contact'];
   let last = -1;
   for (const id of sections) {
     const position = page.indexOf(`id="${id}"`);
@@ -97,13 +97,12 @@ test('the reference-inspired page retains the full section sequence', () => {
   assert.match(page, /class="count-value"/);
 });
 
-test('unprovided content is labeled and pricing can be switched', () => {
+test('testimonials are attributed and unprovided awards are labeled', () => {
   const page = fs.readFileSync('index.html', 'utf8');
-  assert.match(page, /Testimonial needed/i);
+  assert.match(page, /Konrad Ess/);
+  assert.match(page, /Nohaata Seven/);
   assert.match(page, /Award image needed/i);
-  assert.match(page, /Pricing needed/i);
-  assert.match(page, /data-period="monthly"/);
-  assert.match(page, /data-period="yearly"/);
+  assert.doesNotMatch(page, /id="pricing"/);
   assert.match(page, /<details[^>]*class="faq-item"/);
 });
 
@@ -178,7 +177,7 @@ test('the home hero pairs the portrait and name with centered training goals', (
   assert.ok(stage);
   assert.ok(stage[1].indexOf('class="hero-portrait"') < stage[1].indexOf('<h1'));
   assert.match(stage[1], /digital literacy educator/i);
-  assert.match(stage[1], /https:\/\/sdgs\.un\.org\/goals\/goal4/);
-  assert.match(stage[1], /https:\/\/sdgs\.un\.org\/goals\/goal9/);
+  assert.match(page, /https:\/\/sdgs\.un\.org\/goals\/goal4/);
+  assert.match(page, /https:\/\/sdgs\.un\.org\/goals\/goal9/);
   assert.match(page, /"homeLocation": \{ "@type": "Place", "name": "Lilongwe, Malawi" \}/);
 });
