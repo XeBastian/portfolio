@@ -1,0 +1,37 @@
+# Local AI instructions and tool state
+AGENTS.md
+CLAUDE.md
+GEMINI.md
+*.prompt.md
+*.instructions.md
+.agents/
+.codex/
+.claude/
+.cursor/
+.windsurf/
+.aider*
+.github/copilot-instructions.md
+.github/instructions/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~
+
+# Generated files and logs
+node_modules/
+dist/
+build/
+coverage/
+.cache/
+*.log
