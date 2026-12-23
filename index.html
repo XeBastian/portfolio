@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ernest Sebastian is a software engineer, designer and founder based in Blantyre, Malawi. Explore his work and connect.">
+    <title>Ernest Sebastian — Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="wordmark" href="#top" aria-label="Ernest Sebastian, home">ES<span>.</span></a>
+        <nav aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a class="nav-contact" href="#contact">Contact <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot"></span> Blantyre, Malawi</p>
+          <h1 id="hero-title">Ernest Sebastian</h1>
+          <p class="hero-role">Software engineer &amp; founder</p>
+          <p class="hero-intro">I build digital products and connected systems, design interfaces, and teach practical technology skills.</p>
+          <div class="hero-actions">
+            <a class="button" href="#work">Explore my work <span aria-hidden="true">↘</span></a>
+            <a class="quiet-link" href="#contact">Get in touch <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <figure class="portrait">
+          <img src="assets/ernest-portrait.jpg" alt="Ernest Sebastian" width="1254" height="1254" fetchpriority="high">
+          <figcaption><span>Ernest Sebastian</span><span>Founder, Korvexa</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="work-section" id="work" aria-labelledby="work-title">
+        <div class="shell">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow"><span class="section-number">01</span> / Projects</p>
+              <h2 id="work-title">Selected work</h2>
+            </div>
+            <p class="section-note">A selection of systems and products built through Korvexa.</p>
+          </div>
+          <div class="project-grid">
+            <article class="project">
+              <button class="project-button" type="button" data-project="brucke">
+                <span class="project-image"><img src="assets/brucke.webp" alt="" width="1536" height="1024"></span>
+                <span class="project-meta">Systems integration</span>
+                <span class="project-title">Brücke <span aria-hidden="true">↗</span></span>
+                <span class="project-description">A bridge between enterprise systems and fiscal infrastructure.</span>
+              </button>
+            </article>
+            <article class="project">
+              <button class="project-button" type="button" data-project="calendar">
+                <span class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+                <span class="project-meta">Web product</span>
+                <span class="project-title">Korvexa Calendar <span aria-hidden="true">↗</span></span>
+                <span class="project-description">A calendar for technology events, funding and opportunities.</span>
+              </button>
+            </article>
+            <article class="project">
+              <button class="project-button" type="button" data-project="mitengo">
+                <span class="project-image"><img src="assets/mitengo.jpg" alt="" width="1280" height="720" loading="lazy"></span>
+                <span class="project-meta">Digital platform</span>
+                <span class="project-title">Mitengo <span aria-hidden="true">↗</span></span>
+                <span class="project-description">A tree gifting platform connecting people with local growers.</span>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-section shell" id="about" aria-labelledby="about-title">
+        <figure class="field-photo">
+          <img src="assets/ngala-training.jpg" alt="Participants learning computer skills together in Ngala, Malawi" width="1600" height="720" loading="lazy">
+          <figcaption>Computer literacy training · Ngala, Malawi</figcaption>
+        </figure>
+        <div class="about-copy">
+          <p class="eyebrow"><span class="section-number">02</span> / About</p>
+          <h2 id="about-title">The work behind the work.</h2>
+          <p>I’m the founder and principal of <a href="https://korvexa.dev/">Korvexa</a>, a technology practice based in Malawi. My work spans software engineering, product design, systems integration and technical training.</p>
+          <p>I’m drawn to practical problems: making systems easier to use, connecting tools that need to work together, and helping people build digital skills.</p>
+          <a class="quiet-link" href="https://korvexa.dev/about">More about Korvexa <span aria-hidden="true">↗</span></a>
+        </div>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
+          <div>
+            <p class="eyebrow"><span class="section-number">03</span> / Contact</p>
+            <h2 id="contact-title">Let’s talk.</h2>
+            <p>For projects, collaborations or a conversation about technology.</p>
+          </div>
+          <div class="contact-links">
+            <a href="https://korvexa.dev/contact">Contact via Korvexa <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/Xebastian">GitHub <span aria-hidden="true">↗</span></a>
+            <a href="https://www.linkedin.com/in/sebastianernest">LinkedIn <span aria-hidden="true">↗</span></a>
+            <a href="https://dribbble.com/Xebar99">Dribbble <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <span>Ernest Sebastian</span>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <dialog class="project-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-content">
+        <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+        <img class="dialog-image" src="assets/brucke.webp" alt="">
+        <p class="eyebrow dialog-type"></p>
+        <h2 id="dialog-title"></h2>
+        <p class="dialog-description"></p>
+        <a class="button dialog-link" href="https://korvexa.dev/">Visit project <span aria-hidden="true">↗</span></a>
+      </div>
+    </dialog>
+  </body>
+</html>
