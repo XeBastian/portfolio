@@ -286,13 +286,15 @@
               <h2 id="interests-title">Interests</h2>
             </div>
           </div>
-          <figure class="drone-feature">
-            <img src="assets/drone-flight.webp" alt="A camera drone in flight" loading="lazy">
-            <figcaption>
-              <h3>Drone photography</h3>
-              <p>I enjoy photography from above and the perspective a drone brings to a scene.</p>
-            </figcaption>
-          </figure>
+          <div class="drone-feature">
+            <h3>Drone photography</h3>
+            <p>I enjoy photography from above and the perspective a drone brings to a scene.</p>
+            <div class="drone-gallery" aria-label="Drone photography gallery">
+              <a href="assets/drone/shoreline.jpg"><img src="assets/drone/shoreline.jpg" alt="Aerial view of a curved shoreline and a small island" loading="lazy" width="2400" height="1800"></a>
+              <a href="assets/drone/mosque.jpg"><img src="assets/drone/mosque.jpg" alt="Aerial view of a mosque and surrounding streets" loading="lazy" width="2400" height="1800"></a>
+              <a href="assets/drone/city.jpg"><img src="assets/drone/city.jpg" alt="Aerial view over city streets and rooftops" loading="lazy" width="2400" height="1800"></a>
+            </div>
+          </div>
           <div class="reading-list">
             <h3>Favourite books</h3>
             <p>I also spend time reading about payment systems.</p>
@@ -620,9 +622,10 @@
     </dialog>
     <input class="scroll-slider" type="range" min="0" max="100" step="0.1" value="0" aria-label="Page scroll position" hidden>
     <button class="back-to-top" type="button" hidden>Back to top</button>
-    <dialog class="gallery-dialog" aria-label="Training photograph viewer">
+    <dialog class="gallery-dialog" aria-label="Photograph viewer">
       <button class="gallery-close" type="button" aria-label="Close photograph viewer">×</button>
       <figure>
+        <img class="gallery-image" alt="">
         <div class="gallery-thumbnails" role="group" aria-label="Gallery photographs"></div>
         <figcaption class="gallery-caption"></figcaption>
       </figure>

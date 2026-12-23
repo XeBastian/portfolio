@@ -200,3 +200,16 @@ test('each skills click reveals one item without advancing automatically', () =>
   assert.match(script, /skillNames\[skillIndex\]/);
   assert.doesNotMatch(script, /setTimeout\(showSkills/);
 });
+
+test('drone photos share the fullscreen gallery viewer', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const script = fs.readFileSync('script.js', 'utf8');
+  const gallery = page.match(/<div class="drone-gallery"[^>]*>([\s\S]*?)<\/div>/);
+  assert.ok(gallery);
+  const photos = [...gallery[1].matchAll(/href="(assets\/drone\/[^"]+)"/g)];
+  assert.equal(photos.length, 3);
+  for (const [, path] of photos) assert.ok(fs.existsSync(path), path);
+  assert.match(page, /class="gallery-image"/);
+  assert.match(script, /galleryImage\.src = link\.href/);
+  assert.match(script, /closest\('\.training-gallery, \.drone-gallery'\)/);
+});

@@ -142,30 +142,32 @@
 }
 
 .gallery-dialog .gallery-close { margin: 0 0 0 auto; border-radius: 50%; }
-.gallery-dialog figure { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
-.gallery-dialog .gallery-image { height: 100%; max-height: none; object-fit: contain; }
+.gallery-dialog figure { min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto auto; gap: 8px; margin: 0; }
+.gallery-dialog .gallery-image { width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: contain; }
 .gallery-caption { text-align: center; font-size: 15px; }
 .gallery-controls { justify-content: center; margin: 0; }
 .gallery-controls button { border-radius: 24px; color: var(--ink); }
 .gallery-thumbnails {
   display: flex;
+  height: clamp(40px, 8vh, 84px);
+  justify-content: center;
   gap: clamp(4px, 1vw, 16px);
   min-height: 0;
   overflow: hidden;
 }
 .gallery-thumbnails button {
-  flex: 1 1 0;
+  flex: 0 1 100px;
   min-width: 0;
   overflow: hidden;
   padding: 0;
   border: 0;
-  border-radius: 14px;
+  border-radius: 8px;
   background: var(--soft);
   opacity: .75;
   cursor: pointer;
   transition: flex-grow 450ms var(--ease), opacity 300ms ease;
 }
-.gallery-thumbnails button.is-active { flex-grow: 5; opacity: 1; }
+.gallery-thumbnails button.is-active { opacity: 1; outline: 2px solid var(--accent); outline-offset: -2px; }
 .gallery-thumbnails img { width: 100%; height: 100%; object-fit: cover; }
 
 .testimonial-placeholder blockquote {
@@ -181,30 +183,38 @@
   pointer-events: none;
 }
 
-.interests-section .drone-feature {
-  position: relative;
+.drone-feature { margin-top: 32px; }
+.drone-feature h3 { font-size: clamp(28px, 4vw, 56px); }
+.drone-feature p { margin-top: 8px; max-width: 48ch; }
+
+.drone-gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(8px, 1.5vw, 20px);
+  margin-top: 24px;
+}
+
+.drone-gallery a {
+  display: block;
   overflow: hidden;
-  margin-top: 32px;
-  border-radius: clamp(14px, 2vw, 28px);
+  border-radius: clamp(12px, 2vw, 24px);
+  aspect-ratio: 4 / 3;
   background: var(--soft);
 }
 
-.drone-feature img {
-  width: 100%;
-  height: clamp(250px, 38vw, 520px);
-  object-fit: cover;
+.drone-gallery a:first-child { grid-column: 1 / -1; }
+.drone-gallery img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+@media (min-width: 850px) {
+  .drone-gallery { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr 1fr; }
+  .drone-gallery a { aspect-ratio: auto; }
+  .drone-gallery a:first-child { grid-column: 1; grid-row: 1 / 3; aspect-ratio: 4 / 3; }
 }
 
-.drone-feature figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 60px clamp(20px, 4vw, 56px) 24px;
-  background: linear-gradient(transparent, #10100fe8);
-  color: white;
+@media (prefers-reduced-motion: no-preference) {
+  .drone-gallery img { transition: transform 600ms var(--ease); }
+  .drone-gallery a:hover img, .drone-gallery a:focus-visible img { transform: scale(1.045); }
 }
-
-.drone-feature h3 { font-size: clamp(28px, 4vw, 56px); }
-.drone-feature p { margin-top: 8px; max-width: 48ch; }
 
 .reading-list { margin-top: clamp(36px, 6vw, 90px); }
 .reading-list > p { margin-top: 10px; color: var(--muted); }

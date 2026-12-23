@@ -145,7 +145,8 @@ backToTop.addEventListener('click', () => {
 requestScrollUpdate();
 
 const dialog = document.querySelector('.gallery-dialog');
-const image = dialog.querySelector('.gallery-thumbnails');
+const galleryImage = dialog.querySelector('.gallery-image');
+const image = galleryImage;
 const caption = dialog.querySelector('.gallery-caption');
 const count = dialog.querySelector('.gallery-count');
 const thumbnails = dialog.querySelector('.gallery-thumbnails');
@@ -158,6 +159,8 @@ function showImage(index) {
   currentImage = (index + gallery.length) % gallery.length;
   const link = gallery[currentImage];
   const thumbnail = link.querySelector('img');
+  galleryImage.src = link.href;
+  galleryImage.alt = thumbnail.alt;
   caption.textContent = thumbnail.alt;
   count.textContent = (currentImage + 1) + ' of ' + gallery.length;
   [...thumbnails.children].forEach((button, position) => {
@@ -186,12 +189,12 @@ function buildThumbnails() {
 }
 
 if (typeof dialog.showModal === 'function') {
-  document.querySelectorAll('.training-gallery a').forEach((link) => {
+  document.querySelectorAll('.training-gallery a, .drone-gallery a').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      gallery = [...link.closest('.training-gallery').querySelectorAll('a')];
+      gallery = [...link.closest('.training-gallery, .drone-gallery').querySelectorAll('a')];
       buildThumbnails();
       showImage(gallery.indexOf(link));
       dialog.showModal();
