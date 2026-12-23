@@ -326,7 +326,7 @@
   .service-preview.is-active { animation: preview-in 400ms var(--ease) both; }
   .hero-badge .badge-ring {
     transform-box: view-box;
-    transform-origin: center;
+    transform-origin: 60px 60px;
     animation: spin 22s linear infinite;
   }
   .quote-ring text:not(.quote-mark) {

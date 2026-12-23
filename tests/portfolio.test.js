@@ -171,3 +171,14 @@ test('count labels do not shrink animated numbers', () => {
   assert.match(styles, /\.counts > div > span\s*\{/);
   assert.doesNotMatch(styles, /\.counts span\s*\{/);
 });
+
+test('the home hero pairs the portrait and name with centered training goals', () => {
+  const page = fs.readFileSync('index.html', 'utf8');
+  const stage = page.match(/<div class="hero-stage">([\s\S]*?)<div class="hero-collage">/);
+  assert.ok(stage);
+  assert.ok(stage[1].indexOf('class="hero-portrait"') < stage[1].indexOf('<h1'));
+  assert.match(stage[1], /digital literacy educator/i);
+  assert.match(stage[1], /https:\/\/sdgs\.un\.org\/goals\/goal4/);
+  assert.match(stage[1], /https:\/\/sdgs\.un\.org\/goals\/goal9/);
+  assert.match(page, /"homeLocation": \{ "@type": "Place", "name": "Lilongwe, Malawi" \}/);
+});
