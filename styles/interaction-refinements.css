@@ -104,26 +104,58 @@
 }
 
 .more-brand-stage {
+  position: relative;
   display: grid;
   place-items: center;
   min-width: 0;
   aspect-ratio: 1.65;
-  padding: clamp(20px, 4vw, 52px);
+  padding: 0;
   overflow: hidden;
   border-radius: clamp(12px, 2vw, 28px);
   background: #f6f5f2;
 }
 
 .more-brand-stage > img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
   width: min(100%, 360px);
-  max-height: 100%;
-  margin: auto;
+  max-height: 80%;
   object-fit: contain;
   object-position: center;
+  transform: translate(-50%, -50%);
 }
 
 .more-brand-stage--sygen { background: #1d1d1d; }
+
+.more-brand-stage .icongen-wordmark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.more-brand-name {
+  position: absolute;
+  inset: auto 0 0;
+  display: grid;
+  gap: 3px;
+  padding: 30px clamp(14px, 2vw, 24px) 16px;
+  color: #fff;
+  text-align: left;
+  background: linear-gradient(transparent, rgb(20 20 20 / .92));
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.more-brand-name strong { font-size: clamp(18px, 2vw, 26px); }
+.more-brand-name small { color: rgb(255 255 255 / .75); }
+.more-brand-stage:hover .more-brand-name,
+.more-brand-stage:focus-visible .more-brand-name,
+.more-work-card:focus-visible .more-brand-name { opacity: 1; transform: translateY(0); }
+.more-brand-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
 .icongen-wordmark {
   color: #191817;
@@ -259,6 +291,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .more-brand-name { transition: none; }
   .skill-logos li:hover, .skill-logos li:focus-visible,
   .skill-logos li:hover img, .skill-logos li:focus-visible img { transform: none; }
 }
