@@ -124,7 +124,6 @@
 }
 
 .brand-grid img { width: min(100%, 120px); height: 56px; object-fit: contain; }
-.brand-grid img.brand-mark { padding: 6px; border-radius: 8px; background: #fff; }
 .brand-grid img.brand-wordmark { width: min(100%, 120px); height: 44px; padding: 4px 8px; border-radius: 5px; background: #fff; }
 .brand-grid img.unconnected-wordmark { width: min(100%, 140px); height: 44px; }
 
@@ -334,7 +333,7 @@
   isolation: isolate;
   display: flex;
   flex-direction: column;
-  min-height: max(560px, 78svh);
+  min-height: max(640px, 86svh);
   width: 100vw;
   margin-left: calc(50% - 50vw);
   overflow: hidden;
@@ -352,7 +351,7 @@
   opacity: 1;
 }
 .fieldwork-carousel > .eyebrow { text-align: center; }
-.fieldwork-controls { position: absolute; z-index: 3; inset: auto 18px clamp(110px, 15vw, 190px); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+.fieldwork-controls { position: absolute; z-index: 3; right: auto; bottom: clamp(105px, 14vw, 180px); left: 50%; display: flex; width: min(calc(100% - 36px), 964px); justify-content: space-between; align-items: center; transform: translateX(-50%); pointer-events: none; }
 .fieldwork-controls button {
   min-width: 96px;
   min-height: 44px;
@@ -371,8 +370,10 @@
   gap: clamp(8px, 1.5vw, 20px);
   overflow-x: auto;
   width: 100%;
+  max-width: 1000px;
   margin-top: auto;
-  padding: 4px calc((100% - clamp(200px, 30vw, 390px)) / 2) clamp(36px, 5vw, 70px);
+  margin-inline: auto;
+  padding: 4px calc((100% - clamp(190px, 25vw, 320px)) / 2) clamp(36px, 5vw, 70px);
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -380,7 +381,7 @@
 .fieldwork-track::-webkit-scrollbar { display: none; }
 .fieldwork-slide {
   position: relative;
-  flex: 0 0 clamp(200px, 30vw, 390px);
+  flex: 0 0 clamp(190px, 25vw, 320px);
   aspect-ratio: 1.55;
   overflow: hidden;
   padding: 0;
@@ -407,8 +408,8 @@
 }
 
 @media (max-width: 600px) {
-  .fieldwork-controls { inset-inline: 8px; }
-  .fieldwork-slide { flex-basis: 68vw; }
+  .fieldwork-controls { width: calc(100% - 16px); }
+  .fieldwork-slide { flex-basis: 64vw; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
