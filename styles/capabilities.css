@@ -15,7 +15,8 @@
 
 .footer-orb strong {
   color: #231007;
-  font-size: clamp(16px, 2vw, 25px);
+  font: 500 clamp(18px, 2.2vw, 27px)/.95 "Salma Pro Medium Narrow", "Fonarto XT", sans-serif;
+  letter-spacing: .01em;
   text-shadow: 0 1px 8px #ffcf9d88;
 }
 

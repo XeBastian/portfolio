@@ -14,7 +14,7 @@ document.querySelectorAll('.skill-logos li span').forEach((item) => {
   if (!skillNames.some((skill) => skill.toLowerCase() === name.toLowerCase())) skillNames.push(name);
 });
 let skillTimer;
-let skillIndex = 0;
+let previousSkillIndex = -1;
 
 function hideSkill() {
   window.clearTimeout(skillTimer);
@@ -24,9 +24,13 @@ function hideSkill() {
 }
 
 function showSkill() {
+  if (!skillNames.length) return;
+  const availableCount = skillNames.length - (previousSkillIndex >= 0 ? 1 : 0);
+  let skillIndex = Math.floor(Math.random() * availableCount);
+  if (previousSkillIndex >= 0 && skillIndex >= previousSkillIndex) skillIndex += 1;
+  previousSkillIndex = skillIndex;
   const name = skillNames[skillIndex];
   if (!name) return;
-  skillIndex = (skillIndex + 1) % skillNames.length;
   window.clearTimeout(skillTimer);
 
   const card = document.createElement('div');
