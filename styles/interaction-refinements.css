@@ -158,7 +158,7 @@
   content: "“";
   display: block;
   color: var(--accent);
-  font: 800 clamp(64px, 7vw, 104px)/.8 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(64px, 7vw, 104px)/.8 "Fonarto", sans-serif;
 }
 .quote-ring .quote-mark { font-size: 76px; }
 

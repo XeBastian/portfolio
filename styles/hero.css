@@ -12,9 +12,11 @@
 
 .hero h1 {
   min-width: 0;
-  font-size: clamp(25px, 7.3vw, 120px);
-  line-height: .88;
-  letter-spacing: -.075em;
+  font-family: "Fonarto XT", "Fonarto", sans-serif;
+  font-weight: 400;
+  font-size: clamp(29px, 7.1vw, 116px);
+  line-height: .96;
+  letter-spacing: -.035em;
   text-transform: uppercase;
   overflow-wrap: normal;
   text-align: right;
@@ -143,7 +145,7 @@
 }
 
 .hero-badge .badge-mark {
-  font: 800 26px "Bricolage Grotesque", sans-serif;
+  font: 400 26px "Fonarto", sans-serif;
   letter-spacing: -2px;
 }
 

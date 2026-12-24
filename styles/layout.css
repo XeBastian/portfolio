@@ -52,7 +52,7 @@ h3 { font-size: clamp(22px, 2.5vw, 38px); letter-spacing: -.05em; }
   padding: 32px 18px 14px;
   background: linear-gradient(transparent, #0009);
   color: white;
-  font: 800 clamp(22px, 3vw, 50px)/1 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(22px, 3vw, 50px)/1 "Fonarto", sans-serif;
   letter-spacing: -.05em;
 }
 
@@ -201,7 +201,7 @@ figcaption { margin-top: 8px; font-size: 12px; }
 .counts > div > span { color: var(--muted); font-size: clamp(14px, 1.3vw, 18px); text-transform: uppercase; }
 
 .count-value {
-  font: 800 clamp(80px, 13vw, 180px)/.88 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(80px, 13vw, 180px)/.9 "Fonarto XT", "Fonarto", sans-serif;
   letter-spacing: -.075em;
 }
 
@@ -339,7 +339,7 @@ figcaption { margin-top: 8px; font-size: 12px; }
 }
 
 .blog-hero h1 {
-  font: 800 clamp(72px, 15vw, 220px)/.95 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(72px, 15vw, 220px)/.98 "Fonarto XT", "Fonarto", sans-serif;
   letter-spacing: -.07em;
 }
 

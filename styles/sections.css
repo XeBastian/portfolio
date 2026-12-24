@@ -25,7 +25,7 @@
 }
 
 .service-item strong {
-  font: 800 clamp(24px, 4vw, 58px)/1 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(24px, 4vw, 58px)/1 "Fonarto XT", "Fonarto", sans-serif;
   letter-spacing: -.065em;
   text-transform: uppercase;
 }
@@ -114,7 +114,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  font: 800 clamp(20px, 3vw, 40px)/1 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(20px, 3vw, 40px)/1 "Fonarto", sans-serif;
   letter-spacing: -.05em;
   white-space: nowrap;
 }
@@ -150,7 +150,7 @@
 }
 
 .award-row summary strong {
-  font: 800 clamp(20px, 3vw, 36px)/1.1 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(20px, 3vw, 36px)/1.1 "Fonarto", sans-serif;
   letter-spacing: -.045em;
   text-transform: uppercase;
 }
@@ -202,7 +202,7 @@
 }
 
 .quote-ring text { fill: currentColor; font: 800 11px "DM Sans", sans-serif; letter-spacing: 1.5px; }
-.quote-ring .quote-mark { font: 800 60px "Bricolage Grotesque", sans-serif; }
+.quote-ring .quote-mark { font: 400 60px "Fonarto", sans-serif; }
 
 .testimonial-placeholder {
   padding: clamp(18px, 3vw, 38px);
@@ -237,7 +237,7 @@
 
 .price-placeholder {
   margin-top: 28px;
-  font: 800 clamp(26px, 4vw, 56px)/1.1 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(26px, 4vw, 56px)/1.1 "Fonarto", sans-serif;
   letter-spacing: -.055em;
 }
 

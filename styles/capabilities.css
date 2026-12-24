@@ -65,7 +65,7 @@
   background: #151514f5;
   color: var(--ink);
   text-align: center;
-  font: 800 clamp(26px, 4vw, 54px)/1.08 "Bricolage Grotesque", sans-serif;
+  font: 400 clamp(26px, 4vw, 54px)/1.08 "Fonarto", sans-serif;
   letter-spacing: -.05em;
   box-shadow: 0 8px 48px #0008;
 }

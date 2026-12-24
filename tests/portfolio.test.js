@@ -80,7 +80,8 @@ test('portfolio reflects collaborations and programming teaching', () => {
   assert.match(page, /Sygen[\s\S]*PayChangu|PayChangu[\s\S]*Sygen/);
   assert.match(page, /teach programming/i);
   assert.match(page, /distributed systems/i);
-  assert.ok(fs.existsSync('assets/bricolage-grotesque-800.ttf'));
+  assert.ok(fs.existsSync('assets/fonarto-regular.ttf'));
+  assert.ok(fs.existsSync('assets/fonarto-xt.ttf'));
 });
 
 test('the reference-inspired page retains the full section sequence', () => {
@@ -263,4 +264,10 @@ test('education and collaborator logos are included', () => {
   for (const company of ['PayChangu', 'MobiPay Malawi', 'Sygen', 'Stack Labs']) {
     assert.ok(page.includes(company), company);
   }
+});
+
+test('headings use Fonarto instead of the former heavy font', () => {
+  const css = fs.readFileSync('styles/base.css', 'utf8');
+  assert.match(css, /font-family: "Fonarto"/);
+  assert.doesNotMatch(css, /Bricolage Grotesque/);
 });
