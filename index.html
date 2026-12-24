@@ -86,7 +86,7 @@
             </div>
             <h1 id="hero-title">Ernest Sebastian</h1>
             <div class="hero-copy">
-              <img class="hero-goal" src="assets/sdg-4.jpg" alt="SDG 4: Quality Education" width="64" height="64">
+              <img class="hero-goal" src="assets/sdg-4.jpg" alt="SDG 4: Quality Education" width="466" height="466">
               <p class="hero-statement">Software engineer and digital literacy educator</p>
               <p class="hero-intro">I build digital products, payment APIs and distributed systems.</p>
               <p class="hero-training">I teach computer and internet skills to help people access learning and connect online.</p>
@@ -125,8 +125,8 @@
             <div class="service-list">
               <button class="service-item is-active" type="button" aria-pressed="true" data-service="0"><strong>Backend engineering</strong><span>APIs, payments and reconciliation</span></button>
               <button class="service-item" type="button" aria-pressed="false" data-service="1"><strong>Distributed systems</strong><span>Systems integration and services</span></button>
-              <button class="service-item" type="button" aria-pressed="false" data-service="2"><strong>Web &amp; mobile</strong><span>Product design and development</span></button>
-              <button class="service-item" type="button" aria-pressed="false" data-service="3"><strong>Digital Skills Trainings</strong><span>Computer literacy and technical training</span></button>
+              <button class="service-item" type="button" aria-pressed="false" data-service="2"><strong>Web &amp; mobile</strong><span>Products, APIs and cross-platform apps</span></button>
+              <button class="service-item" type="button" aria-pressed="false" data-service="3" data-open-gallery="digital-skills"><strong>Digital Skills Trainings</strong><span>Computer literacy, internet access, teacher preparation and hands-on learning</span></button>
             </div>
             <div class="service-visual">
               <div class="service-preview is-active" data-preview="0">
@@ -138,12 +138,22 @@
                 <figure class="preview-warm"><img src="assets/brucke.webp" alt=""><figcaption>Brücke integration</figcaption></figure>
               </div>
               <div class="service-preview" data-preview="2">
-                <figure><img src="assets/akumudzi-courtyard.jpg" alt=""><figcaption>Akumudzi</figcaption></figure>
-                <figure><img src="assets/pashello-trust.jpg" alt=""><figcaption>Pashello Trust</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/skills/flutter.svg" alt=""><figcaption>Flutter</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/brands/paychangu.png" alt=""><figcaption>PayChangu APIs</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/brands/sygen.png" alt=""><figcaption>Sygen · EdTech</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/skills/go.svg" alt=""><figcaption>Go</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/skills/dart.svg" alt=""><figcaption>Dart</figcaption></figure>
+                <figure class="preview-logo"><img src="assets/skills/nodedotjs.svg" alt=""><figcaption>Node.js</figcaption></figure>
               </div>
               <div class="service-preview" data-preview="3">
-                <figure><img src="assets/ngala-training.jpg" alt=""><figcaption>Ngala training</figcaption></figure>
-                <figure><img src="assets/training/cfms-training.jpg" alt=""><figcaption>RACHEL training</figcaption></figure>
+                <figure><img src="assets/training/nyungwe-girls/IMG_2071.jpg" alt="Nyungwe Girls digital skills visit"><figcaption>Rural digital access</figcaption></figure>
+                <figure><img src="assets/training/zomba-jali/IMG_20210821_095805_217.jpg" alt="Digital skills education in Jali, Zomba"><figcaption>Community training</figcaption></figure>
+                <div class="service-gallery" data-gallery="digital-skills" aria-label="Digital skills training photos">
+                  <a href="assets/training/nyungwe-girls/IMG_2071.jpg"><img src="assets/training/nyungwe-girls/IMG_2071.jpg" alt="Students at Nyungwe Girls during a digital learning visit"></a>
+                  <a href="assets/training/sunrise-blantyre/IMG_20210827_093054_005.jpg"><img src="assets/training/sunrise-blantyre/IMG_20210827_093054_005.jpg" alt="Digital skills activity at Sunrise School in Blantyre"></a>
+                  <a href="assets/training/zomba-jali/IMG_20210821_095805_217.jpg"><img src="assets/training/zomba-jali/IMG_20210821_095805_217.jpg" alt="Digital skills education in Jali, Zomba"></a>
+                  <a href="assets/training/green-corner-hope/HOPE.jpg"><img src="assets/training/green-corner-hope/HOPE.jpg" alt="Digital skills education at Hope CDSS"></a>
+                </div>
               </div>
             </div>
           </div>
@@ -372,7 +382,7 @@
           <header class="training-heading">
             <div>
               <p class="eyebrow">Fieldwork</p>
-              <h2 id="training-title">Technical training</h2>
+              <h2 id="training-title">Technical Trainings</h2>
             </div>
             <p>Digital skills education, teacher preparation and internet access in schools and communities across Malawi.</p>
           </header>
@@ -593,11 +603,20 @@
 
       <section class="quote-panel" id="quote" aria-labelledby="quote-title">
         <div class="shell">
-          <p class="eyebrow">Fieldwork</p>
           <blockquote>
             <h2 id="quote-title">“I have always enjoyed sharing the little knowledge I gain every single day with others.”</h2>
             <cite>Ernest Sebastian</cite>
           </blockquote>
+          <div class="fieldwork-carousel" aria-label="Fieldwork photo gallery">
+            <div class="fieldwork-carousel-heading">
+              <p class="eyebrow">Fieldwork</p>
+              <div class="fieldwork-controls">
+                <button type="button" data-carousel-step="-1" aria-label="Scroll fieldwork photos left">Previous</button>
+                <button type="button" data-carousel-step="1" aria-label="Scroll fieldwork photos right">Next</button>
+              </div>
+            </div>
+            <div class="fieldwork-track" id="fieldwork-track" tabindex="0" aria-label="Fieldwork photographs"></div>
+          </div>
         </div>
       </section>
 

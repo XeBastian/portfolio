@@ -7,7 +7,7 @@
   column-gap: clamp(12px, 4vw, 64px);
   max-width: 1080px;
   margin-inline: auto;
-  padding-top: clamp(24px, 4vw, 64px);
+  padding-top: clamp(52px, 7vw, 96px);
 }
 
 .hero h1 {
@@ -31,9 +31,9 @@
 
 .hero-goal {
   display: block;
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 12px;
+  width: clamp(88px, 11vw, 140px);
+  height: auto;
+  margin: 0 auto 18px;
   border-radius: 6px;
   object-fit: contain;
 }

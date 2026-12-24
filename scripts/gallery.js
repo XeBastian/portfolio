@@ -8,6 +8,25 @@ let gallery = [];
 let currentImage = 0;
 let opener;
 let touchStart = 0;
+const galleryMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+const fieldworkTrack = document.querySelector('.fieldwork-track');
+const fieldworkPhotos = [...document.querySelectorAll('#training .training-gallery a, .drone-gallery a')];
+fieldworkPhotos.forEach((photo) => {
+  const slide = document.createElement('a');
+  const thumbnail = photo.querySelector('img').cloneNode();
+  slide.href = photo.href;
+  slide.className = 'fieldwork-slide';
+  slide.append(thumbnail);
+  fieldworkTrack.append(slide);
+});
+
+document.querySelectorAll('[data-carousel-step]').forEach((button) => {
+  button.addEventListener('click', () => {
+    const direction = Number(button.dataset.carouselStep);
+    fieldworkTrack.scrollBy({ left: direction * fieldworkTrack.clientWidth * 0.8, behavior: galleryMotionPreference.matches ? 'instant' : 'smooth' });
+  });
+});
 
 function showImage(index) {
   currentImage = (index + gallery.length) % gallery.length;
@@ -43,12 +62,12 @@ function buildThumbnails() {
 }
 
 if (typeof dialog.showModal === 'function') {
-  document.querySelectorAll('.training-gallery a, .drone-gallery a').forEach((link) => {
+  document.querySelectorAll('.training-gallery a, .drone-gallery a, .service-gallery a, .fieldwork-track a').forEach((link) => {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       opener = link;
-      gallery = [...link.closest('.training-gallery, .drone-gallery').querySelectorAll('a')];
+      gallery = [...link.closest('.training-gallery, .drone-gallery, .service-gallery, .fieldwork-track').querySelectorAll('a')];
       buildThumbnails();
       showImage(gallery.indexOf(link));
       dialog.showModal();

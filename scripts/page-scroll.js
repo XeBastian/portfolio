@@ -9,12 +9,15 @@ const records = [...document.querySelectorAll('.training-record')];
 const recordLinks = [...document.querySelectorAll('.training-nav a')];
 const trainingLayout = document.querySelector('.training-layout');
 const trainingTrack = document.querySelector('.training-records');
+const trainingHeading = document.querySelector('.training-heading');
+const trainingTitle = trainingHeading.querySelector(':scope > div');
 let scrollFrame = 0;
 let trainingTravel = 0;
 
 function configureTraining() {
   const horizontal = !reducedMotion.matches && records.length > 1;
   trainingLayout.classList.toggle('is-horizontal', horizontal);
+  trainingLayout.closest('.training-section').classList.toggle('is-pinned-training', horizontal);
   trainingTravel = horizontal ? (records.length - 1) * Math.max(320, window.innerHeight * .7) : 0;
   trainingLayout.style.setProperty('--training-travel', trainingTravel + 'px');
   if (!horizontal) {
@@ -97,6 +100,8 @@ function updateScroll() {
   if (trainingTravel) {
     const stickyTop = parseFloat(getComputedStyle(trainingLayout).getPropertyValue('--training-top')) || 90;
     const progress = Math.max(0, Math.min(1, (stickyTop - trainingLayout.getBoundingClientRect().top) / trainingTravel));
+    trainingHeading.style.setProperty('--training-progress', progress);
+    trainingHeading.style.setProperty('--training-title-shift-now', (progress * Math.max(0, trainingHeading.clientWidth - trainingTitle.clientWidth)) + 'px');
     trainingTrack.scrollLeft = progress * (trainingTrack.scrollWidth - trainingTrack.clientWidth);
     const index = Math.round(progress * (records.length - 1));
     active = records[index];
@@ -105,6 +110,8 @@ function updateScroll() {
       record.classList.toggle('is-current', position === index);
     });
   } else {
+    trainingHeading.style.setProperty('--training-progress', 0);
+    trainingHeading.style.setProperty('--training-title-shift-now', '0px');
     records.forEach((record) => {
       if (record.getBoundingClientRect().top < window.innerHeight * 0.35) active = record;
     });

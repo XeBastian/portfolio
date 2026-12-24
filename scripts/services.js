@@ -31,7 +31,11 @@ function updateServiceOnScroll() {
 }
 
 services.forEach((item, index) => {
-  item.addEventListener('click', () => selectService(index));
+  item.addEventListener('click', () => {
+    selectService(index);
+    const gallery = item.dataset.openGallery;
+    if (gallery) document.querySelector(`.service-gallery[data-gallery="${gallery}"] a`)?.click();
+  });
   item.addEventListener('focus', () => { serviceFocused = true; selectService(index); });
   item.addEventListener('blur', () => { serviceFocused = false; });
   if (window.matchMedia('(pointer: fine)').matches) {
