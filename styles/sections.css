@@ -351,7 +351,7 @@
   opacity: 1;
 }
 .fieldwork-carousel > .eyebrow { text-align: center; }
-.fieldwork-controls { position: absolute; z-index: 3; right: auto; bottom: clamp(105px, 14vw, 180px); left: 50%; display: flex; width: min(calc(100% - 36px), 964px); justify-content: space-between; align-items: center; transform: translateX(-50%); pointer-events: none; }
+.fieldwork-controls { position: absolute; z-index: 3; top: 50%; right: auto; bottom: auto; left: 50%; display: flex; width: min(calc(100% - 36px), 820px); justify-content: space-between; align-items: center; transform: translate(-50%, -50%); pointer-events: none; }
 .fieldwork-controls button {
   min-width: 96px;
   min-height: 44px;
@@ -373,7 +373,7 @@
   max-width: 1000px;
   margin-top: auto;
   margin-inline: auto;
-  padding: 4px calc((100% - clamp(190px, 25vw, 320px)) / 2) clamp(36px, 5vw, 70px);
+  padding: 4px calc((100% - clamp(160px, 20vw, 260px)) / 2) clamp(36px, 5vw, 70px);
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -381,7 +381,7 @@
 .fieldwork-track::-webkit-scrollbar { display: none; }
 .fieldwork-slide {
   position: relative;
-  flex: 0 0 clamp(190px, 25vw, 320px);
+  flex: 0 0 clamp(160px, 20vw, 260px);
   aspect-ratio: 1.55;
   overflow: hidden;
   padding: 0;
@@ -409,7 +409,8 @@
 
 @media (max-width: 600px) {
   .fieldwork-controls { width: calc(100% - 16px); }
-  .fieldwork-slide { flex-basis: 64vw; }
+  .fieldwork-track { padding-inline: calc((100% - 30vw) / 2); }
+  .fieldwork-slide { flex-basis: 30vw; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
