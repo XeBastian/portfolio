@@ -132,13 +132,6 @@
 .more-brand-stage--sygen { background: #1d1d1d; }
 .more-brand-stage--unconnected { background: #f6f5f2; }
 
-.more-brand-stage .icongen-wordmark {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
 .more-brand-name {
   position: absolute;
   inset: auto 0 0;
@@ -160,14 +153,6 @@
 .more-work-card:focus-visible .more-brand-name { opacity: 1; transform: translateY(0); }
 .more-brand-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .brand-set .unconnected-wordmark { width: 145px; height: 44px; }
-
-.icongen-wordmark {
-  color: #191817;
-  font: 400 clamp(36px, 5vw, 72px)/1 "Fonarto XT", "Fonarto", sans-serif;
-  letter-spacing: -.045em;
-}
-
-.icongen-wordmark span { color: #e46b30; }
 
 .project-index strong, .project-index small { display: block; }
 .project-index strong { font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.04em; }
