@@ -391,7 +391,8 @@
   .testimonial-placeholder strong { font-size: 16px; }
   .testimonial-placeholder span { font-size: 12px; }
   .testimonial-placeholder blockquote { font-size: 14px; }
-  .footer-inner { flex-direction: column; align-items: flex-start; gap: 90px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 90px; padding-top: clamp(72px, 18vw, 110px); }
+  .footer-inner .footer-orb { position: relative; top: auto; left: auto; align-self: center; transform: none; }
   .footer-meta { justify-items: start; gap: 28px; }
   .footer-meta nav { justify-content: flex-start; }
 }
