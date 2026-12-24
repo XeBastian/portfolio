@@ -155,8 +155,6 @@
 .more-brand-stage:focus-visible .more-brand-name strong,
 .more-work-card:focus-visible .more-brand-name strong { font-size: clamp(15px, 1.4vw, 18px); }
 .more-brand-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.brand-set .unconnected-wordmark { width: 145px; height: 44px; }
-
 .project-index strong, .project-index small { display: block; }
 .project-index strong { font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.04em; }
 .project-index small { margin-top: 4px; color: var(--muted); font-size: 14px; }
@@ -164,7 +162,7 @@
 /* Keep section spacing without decorative rules. */
 .section-label, .section-heading, .training-heading, .history li,
 .background-tree > div, .counts > div, .site-footer, .training-record,
-.brand-marquee, .award-list, .award-row, .faq-list, .faq-item,
+.award-list, .award-row, .faq-list, .faq-item,
 .training-nav a, .podcast-list li { border: 0; }
 
 /* Enlarged cover preview sits above the shelf and is never clipped by it. */
@@ -226,8 +224,6 @@
 @media (prefers-reduced-motion: no-preference) {
   .is-horizontal .training-gallery { transition: transform 450ms var(--ease); }
 }
-
-.brand-marquee { border: 0; }
 
 .counts > div { justify-items: center; text-align: center; }
 .count-value { text-align: center; }
@@ -310,32 +306,6 @@
 
 .award-list { margin-top: 22px; }
 .award-summary { grid-template-columns: 1fr; }
-
-@media (max-width: 699px) {
-  .brand-marquee { overflow: visible; }
-  .brand-track { display: block; width: 100%; animation: none; }
-  .brand-set:not([aria-hidden="true"]) {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px 8px;
-    width: 100%;
-    min-width: 0;
-    padding: 0 12px;
-  }
-  .brand-set[aria-hidden="true"] { display: none; }
-  .brand-set span {
-    flex-direction: column;
-    justify-content: center;
-    gap: 6px;
-    min-width: 0;
-    font-size: clamp(12px, 3.4vw, 16px);
-    text-align: center;
-    white-space: normal;
-  }
-  .brand-set img { width: 32px; height: 32px; }
-  .brand-set .brand-wordmark { width: min(100%, 88px); height: 32px; }
-  .brand-set .unconnected-wordmark { width: min(100%, 88px); height: 32px; }
-}
 
 @media (min-width: 850px) {
   .experience-section .background-tree {
