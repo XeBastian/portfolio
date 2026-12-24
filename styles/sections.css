@@ -129,63 +129,28 @@
 
 .award-row, .faq-item { border-bottom: 1px solid var(--line); }
 
-.award-row summary, .faq-item summary {
+.faq-item summary {
   cursor: pointer;
   list-style: none;
 }
 
-.award-row summary::-webkit-details-marker, .faq-item summary::-webkit-details-marker { display: none; }
-
-.award-row summary {
+.award-summary {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 4px;
-  padding: 18px 0;
+  gap: 7px;
+  padding: 18px 0 20px;
 }
 
-.award-row summary span {
+.award-summary span {
   color: var(--muted);
   font-size: 12px;
   text-transform: uppercase;
 }
 
-.award-row summary strong {
+.award-summary strong {
   font: 400 clamp(20px, 3vw, 36px)/1.1 "Fonarto", sans-serif;
   letter-spacing: -.045em;
   text-transform: uppercase;
 }
-
-.award-band, .award-row summary::after {
-  display: grid;
-  place-items: center;
-  min-height: 90px;
-  border-radius: 10px;
-  background: linear-gradient(120deg, #30241d, #1c1b1a 55%, #41291e);
-  color: var(--muted);
-  font-size: 13px;
-}
-
-.award-band { margin-bottom: 14px; }
-
-.award-row summary::after {
-  content: "Award image needed";
-  min-height: 0;
-  height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transform: rotateX(-65deg);
-  transform-origin: top;
-  transition: height 350ms var(--ease), opacity 250ms ease, transform 350ms var(--ease);
-}
-
-.award-row:not([open]) summary:hover::after,
-.award-row:not([open]) summary:focus-visible::after {
-  height: 90px;
-  opacity: 1;
-  transform: rotateX(0);
-}
-
-.award-row[open] summary::after { display: none; }
 
 .testimonial-stage {
   position: relative;
