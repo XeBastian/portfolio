@@ -400,3 +400,26 @@
 @media (prefers-reduced-motion: reduce) {
   .project-grid { scroll-behavior: auto; }
 }
+
+@media (max-width: 699px) {
+  .training-records {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: min(82vw, 360px);
+    grid-template-rows: repeat(2, auto);
+    gap: 16px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    padding: 4px 0 18px;
+    scrollbar-color: var(--accent) var(--line);
+    scroll-snap-type: x mandatory;
+  }
+
+  .training-records .training-record {
+    min-width: 0;
+    padding: 16px 0;
+    scroll-snap-align: start;
+  }
+
+  .training-records .training-gallery a:nth-child(n + 4) { display: none; }
+}

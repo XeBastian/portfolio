@@ -15,7 +15,7 @@ let scrollFrame = 0;
 let trainingTravel = 0;
 
 function configureTraining() {
-  const horizontal = !reducedMotion.matches && records.length > 1;
+  const horizontal = !reducedMotion.matches && records.length > 1 && window.innerWidth >= 700;
   trainingLayout.classList.toggle('is-horizontal', horizontal);
   trainingLayout.closest('.training-section').classList.toggle('is-pinned-training', horizontal);
   trainingTravel = horizontal ? (records.length - 1) * Math.max(320, window.innerHeight * .7) : 0;
