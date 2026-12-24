@@ -36,6 +36,18 @@ document.querySelectorAll('.count-value').forEach((element) => {
 });
 
 if ('IntersectionObserver' in window && !motionPreference.matches) {
+  const heroCollage = document.querySelector('.hero-collage');
+  heroCollage.classList.add('will-enter');
+  const collageObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-entered');
+        collageObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: .2 });
+  collageObserver.observe(heroCollage);
+
   const countObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {

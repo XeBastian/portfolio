@@ -31,7 +31,9 @@
     <script src="scripts/menu.js" defer></script>
     <script src="scripts/services.js" defer></script>
     <script src="scripts/motion.js" defer></script>
+    <script src="scripts/projects.js" defer></script>
     <script src="scripts/gallery.js" defer></script>
+    <script src="scripts/podcasts.js" defer></script>
     <script src="scripts/books.js" defer></script>
     <script src="scripts/capabilities.js" defer></script>
     <noscript><style>.menu-toggle { display: none; }</style></noscript>
@@ -169,7 +171,7 @@
             </div>
             <p class="section-note">Web products, integrations and platforms I have worked on.</p>
           </div>
-          <div class="project-grid">
+          <div class="project-grid" role="region" aria-label="Selected projects carousel" aria-roledescription="carousel" tabindex="0">
             <article class="project">
               <a href="https://akumudzi-group.vercel.app/">
                 <div class="project-image">
@@ -179,14 +181,6 @@
                 <p class="eyebrow">Website</p>
                 <h3 class="brand-title"><img src="assets/brands/akumudzi.png" alt="" width="32" height="32">Akumudzi Group</h3>
                 <p>A website for Akumudzi Group’s services in Malawi.</p>
-              </a>
-            </article>
-            <article class="project">
-              <a href="https://calendar.korvexa.dev/">
-                <div class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></div>
-                <p class="eyebrow">Web product</p>
-                <h3 class="brand-title"><img src="assets/brands/korvexa.ico" alt="" width="32" height="32">Korvexa Calendar</h3>
-                <p>Technology events, funding and opportunities.</p>
               </a>
             </article>
             <article class="project">
@@ -211,6 +205,14 @@
                 <p class="eyebrow">Digital platform</p>
                 <h3 class="brand-title"><img src="assets/brands/mitengo.svg" alt="" width="32" height="32">Mitengo</h3>
                 <p>Tree gifting and connections to local growers.</p>
+              </a>
+            </article>
+            <article class="project">
+              <a href="https://calendar.korvexa.dev/">
+                <div class="project-image"><img src="assets/korvexa-calendar.jpg" alt="" width="1280" height="720" loading="lazy"></div>
+                <p class="eyebrow">Web product</p>
+                <h3 class="brand-title"><img class="brand-wordmark" src="assets/brands/korvexa-logo-white.png" alt="" width="48" height="24">Korvexa Calendar</h3>
+                <p>Technology events, funding and opportunities.</p>
               </a>
             </article>
           </div>
@@ -345,6 +347,7 @@
               <li><img src="assets/podcasts/compiler.jpg" alt="" width="80" height="80" loading="lazy"><span>Compiler</span></li>
               <li><img src="assets/podcasts/audit.jpg" alt="" width="80" height="80" loading="lazy"><span>The Audit</span></li>
             </ul>
+            <button class="podcast-toggle" type="button" aria-expanded="false">More</button>
           </div>
         </div>
       </section>
@@ -562,7 +565,7 @@
               <h3>Education</h3>
               <ul class="history">
                 <li><strong class="brand-title"><img src="assets/brands/must.png" alt="" width="24" height="32">Malawi University of Science and Technology</strong></li>
-                <li><strong>African Drone and Data Academy</strong><span>Drone and Data Technology, Level 1 · 2023</span></li>
+                <li><strong>African Drone and Data Academy</strong><span>Drone and Data Technology, Levels 1 and 2 · 2023</span></li>
                 <li><strong class="brand-title"><img src="assets/brands/dmi.ico" alt="" width="24" height="24">DMI St. John The Baptist University</strong><span>Bachelor of Science in Computer Science</span></li>
                 <li><strong class="brand-title"><img src="assets/brands/hackerrank.png" alt="" width="24" height="24">HackerRank</strong><span>Python Certification</span></li>
               </ul>
@@ -597,15 +600,11 @@
         </div>
       </section>
 
-      <section class="fieldwork-section" aria-label="Fieldwork photo carousel">
+      <section class="fieldwork-section" aria-label="Fieldwork photographs">
         <div class="shell">
-          <div class="fieldwork-carousel">
+          <div class="fieldwork-gallery-wrap">
             <p class="eyebrow">Fieldwork</p>
-            <div class="fieldwork-track" id="fieldwork-track" aria-label="Fieldwork photographs"></div>
-            <div class="fieldwork-controls">
-              <button type="button" data-carousel-step="-1" aria-label="Previous fieldwork photo">Previous</button>
-              <button type="button" data-carousel-step="1" aria-label="Next fieldwork photo">Next</button>
-            </div>
+            <div class="fieldwork-grid" aria-label="Fieldwork photographs"></div>
           </div>
         </div>
       </section>
@@ -635,13 +634,15 @@
         <button class="footer-orb" type="button" aria-label="Explore my skills" aria-controls="skills-display" aria-expanded="false">
           <strong>Click me</strong><span>Explore my skills</span>
         </button>
-        <span>Ernest Sebastian</span>
-        <nav aria-label="Social links">
-          <a href="https://github.com/Xebastian">GitHub</a>
-          <a href="blog.html">Blog</a>
-          <a href="https://www.linkedin.com/in/sebastianernest/">LinkedIn</a>
-          <a href="https://dribbble.com/Xebar99">Dribbble</a>
-        </nav>
+        <div class="footer-meta">
+          <nav aria-label="Social links">
+            <a href="https://github.com/Xebastian">GitHub</a>
+            <a href="blog.html">Blog</a>
+            <a href="https://www.linkedin.com/in/sebastianernest/">LinkedIn</a>
+            <a href="https://dribbble.com/Xebar99">Dribbble</a>
+          </nav>
+          <span>Ernest Sebastian</span>
+        </div>
       </div>
     </footer>
     <div class="skills-display" id="skills-display" role="status" aria-live="polite" hidden></div>
