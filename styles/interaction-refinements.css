@@ -46,6 +46,8 @@
   aspect-ratio: auto;
 }
 
+.is-horizontal .training-gallery a:nth-child(n + 4) { display: none; }
+
 .is-horizontal .training-records > a { display: none; }
 
 @media (max-width: 849px) {
@@ -128,6 +130,7 @@
 }
 
 .more-brand-stage--sygen { background: #1d1d1d; }
+.more-brand-stage--unconnected { background: #f6f5f2; }
 
 .more-brand-stage .icongen-wordmark {
   position: absolute;
@@ -156,6 +159,7 @@
 .more-brand-stage:focus-visible .more-brand-name,
 .more-work-card:focus-visible .more-brand-name { opacity: 1; transform: translateY(0); }
 .more-brand-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.brand-set .unconnected-wordmark { width: 145px; height: 44px; }
 
 .icongen-wordmark {
   color: #191817;
@@ -212,7 +216,7 @@
 .quote-ring .quote-mark { font-size: 76px; }
 
 @media (max-width: 849px) {
-  .is-horizontal .training-gallery { height: min(38svh, 340px); }
+  .is-horizontal .training-gallery { height: min(38svh, 340px); grid-auto-columns: minmax(132px, 1fr); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -286,7 +290,7 @@
   .brand-track { display: block; width: 100%; animation: none; }
   .brand-set:not([aria-hidden="true"]) {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 18px 8px;
     width: 100%;
     min-width: 0;
@@ -304,6 +308,7 @@
   }
   .brand-set img { width: 32px; height: 32px; }
   .brand-set .brand-wordmark { width: min(100%, 88px); height: 32px; }
+  .brand-set .unconnected-wordmark { width: min(100%, 88px); height: 32px; }
 }
 
 @media (min-width: 850px) {

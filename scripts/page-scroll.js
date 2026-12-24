@@ -113,7 +113,11 @@ function updateScroll() {
     if (link.hash === '#' + active.id) link.setAttribute('aria-current', 'location');
     else link.removeAttribute('aria-current');
   });
-  const districts = { ngala: 'Nkhotakota', cfms: 'Blantyre', tvr: 'Mzimba', thunduwike: 'Mzimba', kazuni: 'Mzimba' };
+  const districts = {
+    ngala: 'Nkhotakota', cfms: 'Blantyre', tvr: 'Mzimba', thunduwike: 'Mzimba', kazuni: 'Mzimba',
+    nyungwe: 'Chiradzulu', 'sunrise-blantyre': 'Blantyre', 'zomba-jali': 'Zomba',
+    'green-corner-sunrise': 'Blantyre', 'green-corner-hope': 'Blantyre'
+  };
   document.querySelectorAll('.map-pins circle').forEach((pin) => {
     pin.classList.toggle('is-current', pin.dataset.district === districts[active.id]);
   });
