@@ -9,10 +9,19 @@ const records = [...document.querySelectorAll('.training-record')];
 const recordLinks = [...document.querySelectorAll('.training-nav a')];
 const trainingLayout = document.querySelector('.training-layout');
 const trainingTrack = document.querySelector('.training-records');
+const trainingStepButtons = [...document.querySelectorAll('[data-training-step]')];
 const trainingHeading = document.querySelector('.training-heading');
 const trainingTitle = trainingHeading.querySelector(':scope > div');
 let scrollFrame = 0;
 let trainingTravel = 0;
+
+function updateTrainingControls() {
+  const maximum = trainingTrack.scrollWidth - trainingTrack.clientWidth;
+  trainingStepButtons.forEach((button) => {
+    const direction = Number(button.dataset.trainingStep);
+    button.disabled = direction < 0 ? trainingTrack.scrollLeft <= 1 : trainingTrack.scrollLeft >= maximum - 1;
+  });
+}
 
 function configureTraining() {
   const horizontal = !reducedMotion.matches && records.length > 1 && window.innerWidth >= 700;
@@ -24,6 +33,7 @@ function configureTraining() {
     trainingTrack.scrollLeft = 0;
     records.forEach((record) => { record.inert = false; record.classList.remove('is-current'); });
   }
+  updateTrainingControls();
 }
 
 function trainingPosition(index) {
@@ -39,6 +49,15 @@ function goToTraining(index) {
 configureTraining();
 window.addEventListener('resize', configureTraining);
 reducedMotion.addEventListener('change', configureTraining);
+trainingStepButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+    const gap = parseFloat(getComputedStyle(trainingTrack).columnGap) || 0;
+    const step = records[0].getBoundingClientRect().width + gap;
+    const direction = Number(button.dataset.trainingStep);
+    trainingTrack.scrollBy({ left: direction * step, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
+  });
+});
+trainingTrack.addEventListener('scroll', updateTrainingControls, { passive: true });
 recordLinks.forEach((link, index) => {
   link.addEventListener('click', (event) => {
     if (!trainingTravel) return;

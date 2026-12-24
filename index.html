@@ -404,7 +404,12 @@
               </nav>
             </aside>
 
-            <div class="training-records" role="region" aria-label="Technical training records" tabindex="0">
+            <div class="training-grid-controls" aria-label="Browse training records">
+              <button type="button" data-training-step="-1" aria-controls="training-record-grid">Previous</button>
+              <button type="button" data-training-step="1" aria-controls="training-record-grid">Next</button>
+            </div>
+
+            <div class="training-records" id="training-record-grid" role="region" aria-label="Technical training records" tabindex="0">
               <article class="training-record" id="ngala">
                 <p class="eyebrow">Ngala, Nkhotakota · Jan 2021</p>
                 <h3>Computer literacy at Ngala</h3>
