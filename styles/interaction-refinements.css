@@ -422,19 +422,19 @@
   .training-grid-controls button:disabled { opacity: .38; cursor: default; }
 
   .training-records {
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: min(82vw, 360px);
-    grid-template-rows: repeat(2, auto);
+    display: flex;
+    flex-flow: row nowrap;
     gap: 16px;
     overflow-x: auto;
     overscroll-behavior-inline: contain;
     padding: 4px 0 18px;
     scrollbar-color: var(--accent) var(--line);
     scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
   }
 
   .training-records .training-record {
+    flex: 0 0 100%;
     min-width: 0;
     padding: 16px 0;
     scroll-snap-align: start;
