@@ -103,19 +103,32 @@
   text-decoration: none;
 }
 
-.more-art {
+.more-brand-stage {
   display: grid;
   place-items: center;
+  min-width: 0;
   aspect-ratio: 1.65;
-  border-radius: clamp(12px, 2vw, 28px);
-  background: radial-gradient(ellipse at 30% 15%, #664638, #292522 55%, #1b1a19);
+  padding: clamp(20px, 4vw, 52px);
   overflow: hidden;
+  border-radius: clamp(12px, 2vw, 28px);
+  background: #f6f5f2;
 }
 
-.project-index li:nth-child(2) .more-art { background: radial-gradient(ellipse at 30% 15%, #3f5268, #242b36 55%, #191b21); }
-.project-index li:nth-child(3) .more-art { background: radial-gradient(ellipse at 30% 15%, #5d4562, #302534 55%, #1e1921); }
-.more-art img { width: 28%; max-width: 100px; transition: transform 350ms var(--ease); }
-.project-index a:hover .more-art img, .project-index a:focus-visible .more-art img { transform: scale(1.15) rotate(-5deg); }
+.more-brand-stage > img {
+  display: block;
+  width: min(100%, 360px);
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.icongen-wordmark {
+  color: #191817;
+  font: 400 clamp(36px, 5vw, 72px)/1 "Fonarto XT", "Fonarto", sans-serif;
+  letter-spacing: -.045em;
+}
+
+.icongen-wordmark span { color: #e46b30; }
+
 .project-index strong, .project-index small { display: block; }
 .project-index strong { font-size: clamp(21px, 2.3vw, 34px); letter-spacing: -.04em; }
 .project-index small { margin-top: 4px; color: var(--muted); font-size: 14px; }
