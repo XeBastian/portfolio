@@ -25,7 +25,7 @@
 }
 
 .service-item strong {
-  font: 400 clamp(24px, 4vw, 58px)/1 "Fonarto XT", "Fonarto", sans-serif;
+  font: 500 clamp(24px, 4vw, 58px)/1 "Salma Pro Medium Narrow", "Fonarto XT", sans-serif;
   letter-spacing: -.065em;
   text-transform: uppercase;
 }

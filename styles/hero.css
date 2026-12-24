@@ -39,7 +39,8 @@
 }
 
 .hero-statement {
-  font-weight: 750;
+  font-family: "Salma Pro Medium Narrow", "Fonarto", sans-serif;
+  font-weight: 500;
   font-size: clamp(17px, 2vw, 26px);
   line-height: 1.18;
   text-transform: uppercase;

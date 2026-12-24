@@ -7,6 +7,14 @@
 }
 
 @font-face {
+  font-family: "Salma Pro Medium Narrow";
+  src: url("../assets/salma-pro-medium-narrow.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Fonarto XT";
   src: url("../assets/fonarto-xt.ttf") format("truetype");
   font-weight: 400;
