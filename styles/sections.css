@@ -329,6 +329,9 @@
 .fieldwork-section { padding-block: 0 clamp(80px, 10vw, 150px); }
 .fieldwork-section .shell { width: 100%; max-width: none; padding-inline: 0; }
 .fieldwork-carousel {
+  --fieldwork-slide-width: clamp(150px, 18vw, 220px);
+  --fieldwork-slide-half-height: clamp(48px, 5.8vw, 71px);
+  --fieldwork-track-bottom: clamp(36px, 5vw, 70px);
   position: relative;
   isolation: isolate;
   display: flex;
@@ -351,7 +354,7 @@
   opacity: 1;
 }
 .fieldwork-carousel > .eyebrow { text-align: center; }
-.fieldwork-controls { position: absolute; z-index: 3; top: 50%; right: auto; bottom: auto; left: 50%; display: flex; width: min(calc(100% - 36px), 820px); justify-content: space-between; align-items: center; transform: translate(-50%, -50%); pointer-events: none; }
+.fieldwork-controls { position: absolute; z-index: 3; right: auto; bottom: calc(var(--fieldwork-track-bottom) + var(--fieldwork-slide-half-height)); left: 50%; display: flex; width: min(calc(100% - 36px), 760px); justify-content: space-between; align-items: center; transform: translateX(-50%); pointer-events: none; }
 .fieldwork-controls button {
   min-width: 96px;
   min-height: 44px;
@@ -370,10 +373,10 @@
   gap: clamp(8px, 1.5vw, 20px);
   overflow-x: auto;
   width: 100%;
-  max-width: 1000px;
+  max-width: 760px;
   margin-top: auto;
   margin-inline: auto;
-  padding: 4px calc((100% - clamp(160px, 20vw, 260px)) / 2) clamp(36px, 5vw, 70px);
+  padding: 4px 0 var(--fieldwork-track-bottom);
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
@@ -381,7 +384,7 @@
 .fieldwork-track::-webkit-scrollbar { display: none; }
 .fieldwork-slide {
   position: relative;
-  flex: 0 0 clamp(160px, 20vw, 260px);
+  flex: 0 0 var(--fieldwork-slide-width);
   aspect-ratio: 1.55;
   overflow: hidden;
   padding: 0;
@@ -408,9 +411,9 @@
 }
 
 @media (max-width: 600px) {
+  .fieldwork-carousel { --fieldwork-slide-width: 30vw; --fieldwork-slide-half-height: 9.68vw; --fieldwork-track-bottom: clamp(36px, 5vw, 50px); }
   .fieldwork-controls { width: calc(100% - 16px); }
-  .fieldwork-track { padding-inline: calc((100% - 30vw) / 2); }
-  .fieldwork-slide { flex-basis: 30vw; }
+  .fieldwork-track { max-width: 100%; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
