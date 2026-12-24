@@ -336,28 +336,32 @@
 .fieldwork-intro cite { display: block; margin-top: 16px; color: var(--muted); font-style: normal; }
 
 .fieldwork-section { padding-block: 0 clamp(80px, 10vw, 150px); }
+.fieldwork-section .shell { max-width: none; padding-inline: 0; }
 .fieldwork-carousel {
   position: relative;
   isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: max(560px, 78svh);
   overflow: hidden;
-  padding: clamp(24px, 5vw, 70px) 0;
-  border-radius: clamp(16px, 3vw, 36px);
-  background: #171614;
+  padding: clamp(26px, 4vw, 54px) 0 0;
+  background: var(--paper);
 }
 .fieldwork-carousel::before {
   position: absolute;
   z-index: -1;
-  inset: -30px;
-  background-image: linear-gradient(90deg, #111110a8, #11111038 50%, #111110a8), var(--fieldwork-bg);
+  inset: 0;
+  background-image:
+    linear-gradient(to bottom, var(--paper) 0%, #11111066 18%, #11111018 55%, var(--paper) 100%),
+    linear-gradient(to right, var(--paper) 0%, #11111020 18%, #11111020 82%, var(--paper) 100%),
+    var(--fieldwork-bg);
   background-position: center;
   background-size: cover;
   content: "";
   opacity: 1;
-  transform: scale(1.08);
-  transition: opacity 300ms ease;
 }
-.fieldwork-carousel > .eyebrow { margin-bottom: 18px; text-align: center; }
-.fieldwork-controls { position: absolute; z-index: 3; inset: 50% 16px auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+.fieldwork-carousel > .eyebrow { text-align: center; }
+.fieldwork-controls { position: absolute; z-index: 3; inset: auto 18px clamp(120px, 20vw, 250px); display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
 .fieldwork-controls button {
   min-width: 96px;
   min-height: 44px;
@@ -375,7 +379,9 @@
   align-items: center;
   gap: clamp(8px, 1.5vw, 20px);
   overflow-x: auto;
-  padding: 4px calc((100% - clamp(220px, 38vw, 500px)) / 2);
+  width: 100%;
+  margin-top: auto;
+  padding: 4px calc((100% - clamp(220px, 38vw, 500px)) / 2) clamp(36px, 5vw, 70px);
   scrollbar-width: none;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
