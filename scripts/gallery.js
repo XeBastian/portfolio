@@ -14,23 +14,36 @@ const fieldworkTrack = document.querySelector('.fieldwork-track');
 const fieldworkPhotos = [...document.querySelectorAll('#training .training-gallery a, .drone-gallery a')];
 const fieldworkCarousel = document.querySelector('.fieldwork-carousel');
 const fieldworkSlides = [];
+for (let index = fieldworkPhotos.length - 1; index > 0; index -= 1) {
+  const randomIndex = Math.floor(Math.random() * (index + 1));
+  [fieldworkPhotos[index], fieldworkPhotos[randomIndex]] = [fieldworkPhotos[randomIndex], fieldworkPhotos[index]];
+}
 let fieldworkIndex = fieldworkPhotos.length;
 let fieldworkScrollTimer;
 let fieldworkScrollFrame = 0;
 let fieldworkProgrammaticScroll = false;
 
+function getFieldworkTitle(photo) {
+  const trainingTitle = photo.closest('.training-record')?.querySelector('h3')?.textContent.trim();
+  const droneTitle = photo.querySelector('.drone-caption')?.textContent.trim();
+  return trainingTitle || droneTitle || photo.querySelector('img').alt;
+}
+
 for (let copy = 0; copy < 3; copy += 1) {
   fieldworkPhotos.forEach((photo, photoIndex) => {
     const slide = document.createElement('button');
     const thumbnail = photo.querySelector('img').cloneNode();
+    const title = document.createElement('span');
+    title.className = 'fieldwork-slide-title';
+    title.textContent = getFieldworkTitle(photo);
     slide.type = 'button';
     slide.className = 'fieldwork-slide';
     slide.dataset.photoIndex = photoIndex;
     slide.dataset.copy = copy;
-    slide.setAttribute('aria-label', thumbnail.alt);
+    slide.setAttribute('aria-label', getFieldworkTitle(photo));
     slide.setAttribute('aria-hidden', String(copy !== 1));
     slide.tabIndex = copy === 1 ? 0 : -1;
-    slide.append(thumbnail);
+    slide.append(thumbnail, title);
     fieldworkTrack.append(slide);
     fieldworkSlides.push(slide);
   });
@@ -55,13 +68,14 @@ function setFieldworkSlide(index, behavior) {
   const slide = fieldworkSlides[fieldworkIndex];
   fieldworkProgrammaticScroll = behavior === 'smooth';
   clearTimeout(fieldworkScrollTimer);
-  const left = slide.offsetLeft - (fieldworkTrack.clientWidth - slide.offsetWidth) / 2;
+  const slideLeft = slide.getBoundingClientRect().left - fieldworkTrack.getBoundingClientRect().left + fieldworkTrack.scrollLeft;
+  const left = slideLeft - (fieldworkTrack.clientWidth - slide.offsetWidth) / 2;
   fieldworkTrack.scrollTo({ left, behavior });
   if (fieldworkProgrammaticScroll) {
     fieldworkScrollTimer = setTimeout(() => {
       fieldworkProgrammaticScroll = false;
       settleFieldworkLoop();
-    }, 520);
+    }, 700);
   }
 }
 
@@ -89,11 +103,11 @@ fieldworkSlides.forEach((slide, index) => {
 function updateFieldworkSelectionFromScroll() {
   fieldworkScrollFrame = 0;
   if (fieldworkProgrammaticScroll) return;
-  const center = fieldworkTrack.scrollLeft + fieldworkTrack.clientWidth / 2;
+  const center = fieldworkTrack.getBoundingClientRect().left + fieldworkTrack.clientWidth / 2;
   let closestIndex = 0;
   let closestDistance = Infinity;
   fieldworkSlides.forEach((slide, index) => {
-    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const slideCenter = slide.getBoundingClientRect().left + slide.offsetWidth / 2;
     const distance = Math.abs(center - slideCenter);
     if (distance < closestDistance) {
       closestDistance = distance;

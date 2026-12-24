@@ -348,27 +348,26 @@
   position: absolute;
   z-index: -1;
   inset: -30px;
-  background-image: linear-gradient(90deg, #111110e8, #1111109c 50%, #111110e8), var(--fieldwork-bg);
+  background-image: linear-gradient(90deg, #111110a8, #11111038 50%, #111110a8), var(--fieldwork-bg);
   background-position: center;
   background-size: cover;
   content: "";
-  filter: blur(12px);
-  opacity: .88;
+  opacity: 1;
   transform: scale(1.08);
   transition: opacity 300ms ease;
 }
 .fieldwork-carousel > .eyebrow { margin-bottom: 18px; text-align: center; }
 .fieldwork-controls { position: absolute; z-index: 3; inset: 50% 16px auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
 .fieldwork-controls button {
-  min-width: 44px;
+  min-width: 96px;
   min-height: 44px;
-  padding: 0;
+  padding: 8px 14px;
   border: 1px solid rgb(255 255 255 / .65);
-  border-radius: 50%;
+  border-radius: 28px;
   background: rgb(17 17 16 / .9);
   color: #fff;
   cursor: pointer;
-  font: 24px/1 "DM Sans", sans-serif;
+  font: 700 13px/1 "DM Sans", sans-serif;
   pointer-events: auto;
 }
 .fieldwork-track {
@@ -383,6 +382,7 @@
 }
 .fieldwork-track::-webkit-scrollbar { display: none; }
 .fieldwork-slide {
+  position: relative;
   flex: 0 0 clamp(220px, 38vw, 500px);
   aspect-ratio: 1.55;
   overflow: hidden;
@@ -398,6 +398,16 @@
 }
 .fieldwork-slide.is-current { border-color: #fff; opacity: 1; transform: scale(1); }
 .fieldwork-slide img { width: 100%; height: 100%; object-fit: cover; }
+.fieldwork-slide-title {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 30px 14px 12px;
+  background: linear-gradient(transparent, #111e);
+  color: #fff;
+  font-size: clamp(12px, 1.1vw, 15px);
+  font-weight: 700;
+  text-align: left;
+}
 
 @media (max-width: 600px) {
   .fieldwork-controls { inset-inline: 8px; }
