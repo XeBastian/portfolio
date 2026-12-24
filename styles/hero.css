@@ -29,13 +29,13 @@
   text-align: center;
 }
 
-.hero-globe {
+.hero-goal {
   display: block;
   width: 64px;
+  height: 64px;
   margin: 0 auto 12px;
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 1;
+  border-radius: 6px;
+  object-fit: contain;
 }
 
 .hero-statement {

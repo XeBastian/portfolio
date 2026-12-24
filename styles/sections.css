@@ -62,6 +62,8 @@
   object-fit: cover;
 }
 
+.service-preview .preview-logo img { object-fit: contain; background: #fff; padding: 8%; }
+
 .service-preview figcaption {
   padding: 6px 10px;
   color: var(--ink);

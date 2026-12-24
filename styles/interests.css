@@ -29,6 +29,20 @@
   color: #fff;
   font-size: clamp(13px, 1.3vw, 17px);
   font-weight: 700;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms ease, transform 200ms ease;
+}
+
+.drone-gallery a:hover .drone-caption,
+.drone-gallery a:focus-visible .drone-caption { opacity: 1; transform: translateY(0); }
+
+@media (hover: none) {
+  .drone-caption { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drone-caption { transition: none; }
 }
 
 @media (min-width: 850px) {

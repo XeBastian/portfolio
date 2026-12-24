@@ -246,6 +246,8 @@
 
 .skill-logos li:hover, .skill-logos li:focus-visible { z-index: 4; transform: scale(1.8); }
 .skill-logos li:hover img, .skill-logos li:focus-visible img { transform: scale(1.18); }
+.skill-logos img.brand-logo { width: 36px; height: 28px; padding: 3px; border-radius: 5px; background: #fff; object-fit: contain; }
+.skill-logos img.skill-photo { object-fit: cover; border-radius: 5px; }
 
 .training-heading h2 { font-size: clamp(36px, 6vw, 88px); }
 .training-heading .eyebrow { font-size: clamp(15px, 1.7vw, 23px); }
