@@ -213,7 +213,7 @@
   background: linear-gradient(0deg, #0c0b0bd9, #0c0b0b32), url("../assets/ngala-training.jpg") center / cover;
 }
 
-.quote-panel h2 { margin-top: 10px; font-size: clamp(32px, 6vw, 90px); }
+.quote-panel h2 { margin-top: 10px; font-size: clamp(32px, 6vw, 90px); text-transform: none; }
 .quote-panel p:last-child { margin-top: 10px; }
 
 .faq-item summary {
