@@ -281,6 +281,31 @@
 .award-list { margin-top: 22px; }
 .award-summary { grid-template-columns: 1fr; }
 
+@media (max-width: 699px) {
+  .brand-marquee { overflow: visible; }
+  .brand-track { display: block; width: 100%; animation: none; }
+  .brand-set:not([aria-hidden="true"]) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 12px;
+  }
+  .brand-set[aria-hidden="true"] { display: none; }
+  .brand-set span {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    font-size: clamp(12px, 3.4vw, 16px);
+    text-align: center;
+    white-space: normal;
+  }
+  .brand-set img { width: 32px; height: 32px; }
+  .brand-set .brand-wordmark { width: min(100%, 88px); height: 32px; }
+}
+
 @media (min-width: 850px) {
   .experience-section .background-tree {
     grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
